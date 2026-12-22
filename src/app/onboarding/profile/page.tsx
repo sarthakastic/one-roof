@@ -1,0 +1,54 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { AuthShell } from "@/components/auth/auth-shell";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { updateMe } from "@/lib/api";
+
+export default function ProfileOnboardingPage() {
+  const router = useRouter();
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const trimmed = name.trim();
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      await updateMe({ name: trimmed });
+      router.replace("/");
+      router.refresh();
+    } catch (err) {
+      setBusy(false);
+      toast.error(err instanceof Error ? err.message : "Couldn't save your name");
+    }
+  }
+
+  return (
+    <AuthShell title="What should flatmates call you?" description="This is how you'll appear in your flat.">
+      <form className="space-y-4" onSubmit={save}>
+        <div className="space-y-2">
+          <Label htmlFor="name">Your name</Label>
+          <Input
+            id="name"
+            autoComplete="given-name"
+            placeholder="e.g. Sarthak"
+            maxLength={50}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            disabled={busy}
+            autoFocus
+          />
+        </div>
+        <Button type="submit" className="w-full" disabled={busy || !trimmed}>
+          {busy ? "Saving…" : "Continue"}
+        </Button>
+      </form>
+    </AuthShell>
+  );
+}
