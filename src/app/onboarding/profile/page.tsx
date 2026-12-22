@@ -1,17 +1,20 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { AuthShell } from "@/components/auth/auth-shell";
+import { ME_KEY } from "@/components/auth/use-me";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { updateMe } from "@/lib/api";
+import { errorMessage, updateMe } from "@/lib/api";
 
 export default function ProfileOnboardingPage() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const trimmed = name.trim();
@@ -20,12 +23,12 @@ export default function ProfileOnboardingPage() {
     e.preventDefault();
     setBusy(true);
     try {
-      await updateMe({ name: trimmed });
+      queryClient.setQueryData(ME_KEY, await updateMe({ name: trimmed }));
       router.replace("/");
       router.refresh();
     } catch (err) {
       setBusy(false);
-      toast.error(err instanceof Error ? err.message : "Couldn't save your name");
+      toast.error(errorMessage(err));
     }
   }
 

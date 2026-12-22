@@ -1,0 +1,25 @@
+"use client";
+
+import { useParams } from "next/navigation";
+
+import { useMe } from "@/components/auth/use-me";
+import { LoadingRows } from "@/components/layout/states";
+import { MemberList } from "@/components/workspaces/member-list";
+import { useWorkspace } from "@/components/workspaces/queries";
+
+export default function FlatmatesPage() {
+  const { workspaceId } = useParams<{ workspaceId: string }>();
+  const { me } = useMe();
+  const { data: flat } = useWorkspace(workspaceId);
+
+  return (
+    <>
+      <h1 className="text-2xl font-semibold tracking-tight">Flatmates</h1>
+      {me && flat ? (
+        <MemberList workspaceId={workspaceId} myId={me.id} isAdmin={flat.role === "admin"} />
+      ) : (
+        <LoadingRows />
+      )}
+    </>
+  );
+}

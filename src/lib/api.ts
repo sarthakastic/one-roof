@@ -11,6 +11,12 @@ export class ApiError extends Error {
   }
 }
 
+export function errorMessage(error: unknown) {
+  // fetch() throws a TypeError when the server can't be reached.
+  if (error instanceof TypeError) return "Can't reach the server. Check your connection.";
+  return error instanceof Error ? error.message : "Something went wrong";
+}
+
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const supabase = createClient();
   const {
@@ -30,8 +36,16 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   }
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new ApiError(response.status, body?.detail ?? `Request failed (${response.status})`);
+    // Validation errors (422) carry a list instead of a message.
+    const message =
+      typeof body?.detail === "string"
+        ? body.detail
+        : response.status === 422
+          ? "Please check the details and try again"
+          : `Request failed (${response.status})`;
+    throw new ApiError(response.status, message);
   }
+  if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
 

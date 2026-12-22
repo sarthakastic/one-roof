@@ -1,24 +1,27 @@
 "use client";
 
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
-import { getMe, type Me } from "@/lib/api";
+import { errorMessage, getMe, type Me } from "@/lib/api";
+
+export const ME_KEY = ["me"];
 
 /** Loads the current user and sends them to profile setup if their name is missing. */
 export function useMe() {
   const router = useRouter();
-  const [me, setMe] = useState<Me | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
+  const { data, error } = useQuery({ queryKey: ME_KEY, queryFn: getMe });
+  const needsProfile = data?.needs_profile ?? false;
 
   useEffect(() => {
-    getMe()
-      .then((data) => {
-        if (data.needs_profile) router.replace("/onboarding/profile");
-        else setMe(data);
-      })
-      .catch((err) => setError(err instanceof Error ? err.message : "Couldn't load your profile"));
-  }, [router]);
+    if (needsProfile) router.replace("/onboarding/profile");
+  }, [needsProfile, router]);
 
-  return { me, setMe, error };
+  return {
+    me: data && !needsProfile ? data : null,
+    setMe: (me: Me) => queryClient.setQueryData(ME_KEY, me),
+    error: error && !data ? errorMessage(error) : null,
+  };
 }
