@@ -1,3 +1,4 @@
+import { withNext } from "@/lib/next-path";
 import { createClient } from "@/lib/supabase/client";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -31,7 +32,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
   if (response.status === 401) {
     await supabase.auth.signOut();
-    window.location.assign("/login");
+    window.location.assign(withNext("/login", window.location.pathname));
     throw new ApiError(401, "Session expired");
   }
   if (!response.ok) {

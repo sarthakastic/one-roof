@@ -11,6 +11,7 @@ import { PhoneField } from "@/components/auth/phone-field";
 import { useResendCooldown } from "@/components/auth/use-resend-cooldown";
 import { Button } from "@/components/ui/button";
 import { getMe } from "@/lib/api";
+import { currentNextPath, withNext } from "@/lib/next-path";
 import { formatIndianPhone, isValidIndianMobile, toE164 } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/client";
 
@@ -63,7 +64,8 @@ export default function LoginPage() {
     }
     try {
       const me = await getMe();
-      router.replace(me.needs_profile ? "/onboarding/profile" : "/");
+      const next = currentNextPath();
+      router.replace(me.needs_profile ? withNext("/onboarding/profile", next) : next);
       router.refresh();
     } catch {
       setBusy(false);

@@ -21,6 +21,7 @@ export const workspaceKeys = {
   list: ["workspaces"] as const,
   detail: (id: string) => ["workspace", id, "detail"] as const,
   members: (id: string) => ["workspace", id, "members"] as const,
+  invite: (id: string) => ["workspace", id, "invite"] as const,
   history: (id: string) => ["workspace", id, "history"] as const,
   /** Everything about one flat. */
   all: (id: string) => ["workspace", id] as const,

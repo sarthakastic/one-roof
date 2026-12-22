@@ -37,6 +37,10 @@ export function describeActivity(item: HistoryItem, myId: string) {
       )}`;
     case "workspace.archived":
       return "The flat was archived because everyone had left";
+    case "invite.created":
+      return `${who} created an invite link`;
+    case "invite.cancelled":
+      return `${who} cancelled the invite link`;
     case "member.joined":
       return `${who} joined the flat`;
     case "member.left":

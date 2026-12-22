@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { errorMessage, updateMe } from "@/lib/api";
+import { currentNextPath } from "@/lib/next-path";
 
 export default function ProfileOnboardingPage() {
   const router = useRouter();
@@ -24,7 +25,7 @@ export default function ProfileOnboardingPage() {
     setBusy(true);
     try {
       queryClient.setQueryData(ME_KEY, await updateMe({ name: trimmed }));
-      router.replace("/");
+      router.replace(currentNextPath());
       router.refresh();
     } catch (err) {
       setBusy(false);

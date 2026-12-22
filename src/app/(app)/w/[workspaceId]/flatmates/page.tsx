@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 
 import { useMe } from "@/components/auth/use-me";
 import { LoadingRows } from "@/components/layout/states";
+import { InvitePanel } from "@/components/workspaces/invite-panel";
 import { MemberList } from "@/components/workspaces/member-list";
 import { useWorkspace } from "@/components/workspaces/queries";
 
@@ -16,7 +17,10 @@ export default function FlatmatesPage() {
     <>
       <h1 className="text-2xl font-semibold tracking-tight">Flatmates</h1>
       {me && flat ? (
-        <MemberList workspaceId={workspaceId} myId={me.id} isAdmin={flat.role === "admin"} />
+        <>
+          {flat.role === "admin" && <InvitePanel workspaceId={workspaceId} flatName={flat.name} />}
+          <MemberList workspaceId={workspaceId} myId={me.id} isAdmin={flat.role === "admin"} />
+        </>
       ) : (
         <LoadingRows />
       )}

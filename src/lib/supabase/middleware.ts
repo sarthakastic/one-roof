@@ -1,7 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login"];
+import { safeNextPath, withNext } from "@/lib/next-path";
+
+const PUBLIC_PATHS = ["/login", "/invite"];
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -34,19 +36,17 @@ export async function updateSession(request: NextRequest) {
   const isPublic = PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 
   if (!user && !isPublic) {
-    return redirectPreservingCookies(request, response, "/login");
+    return redirectPreservingCookies(request, response, withNext("/login", path + request.nextUrl.search));
   }
-  if (user && isPublic) {
-    return redirectPreservingCookies(request, response, "/");
+  if (user && path === "/login") {
+    const next = safeNextPath(request.nextUrl.searchParams.get("next"));
+    return redirectPreservingCookies(request, response, next);
   }
   return response;
 }
 
 function redirectPreservingCookies(request: NextRequest, response: NextResponse, path: string) {
-  const url = request.nextUrl.clone();
-  url.pathname = path;
-  url.search = "";
-  const redirect = NextResponse.redirect(url);
+  const redirect = NextResponse.redirect(new URL(path, request.url));
   response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
   return redirect;
 }
