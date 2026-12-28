@@ -17,8 +17,10 @@ import { cn } from "@/lib/utils";
 import { ConfirmDialog } from "./confirm-dialog";
 import { workspaceKeys } from "./queries";
 
+type Props = { workspaceId: string; flatName: string; showWhatsApp: boolean };
+
 /** Lets admins create, share and cancel the flat's invite link. */
-export function InvitePanel({ workspaceId, flatName }: { workspaceId: string; flatName: string }) {
+export function InvitePanel({ workspaceId, flatName, showWhatsApp }: Props) {
   const queryClient = useQueryClient();
   const key = workspaceKeys.invite(workspaceId);
   const { data: invite, error, refetch } = useQuery({ queryKey: key, queryFn: () => getInvite(workspaceId) });
@@ -60,7 +62,7 @@ export function InvitePanel({ workspaceId, flatName }: { workspaceId: string; fl
         <p className="text-sm text-muted-foreground">
           {invite
             ? `Anyone with this link can join until ${formatDate(invite.expires_at)}.`
-            : "Create a link and share it on WhatsApp. It works for 7 days."}
+            : "Create a link and send it to your flatmates. It works for 7 days."}
         </p>
       </div>
       {invite ? (
@@ -72,21 +74,32 @@ export function InvitePanel({ workspaceId, flatName }: { workspaceId: string; fl
             onFocus={(e) => e.target.select()}
           />
           <div className="flex flex-wrap gap-2">
-            <a
-              href={whatsAppShareUrl(flatName, inviteUrl(invite.code))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants())}
-            >
-              <MessageCircle aria-hidden /> Share on WhatsApp
-            </a>
-            <Button variant="outline" onClick={() => copy(inviteUrl(invite.code))}>
+            <Button onClick={() => copy(inviteUrl(invite.code))}>
               <Copy aria-hidden /> Copy link
             </Button>
+            {showWhatsApp ? (
+              <a
+                href={whatsAppShareUrl(flatName, inviteUrl(invite.code))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ variant: "outline" }))}
+              >
+                <MessageCircle aria-hidden /> Share on WhatsApp
+              </a>
+            ) : (
+              <Button variant="outline" disabled aria-describedby="whatsapp-soon">
+                <MessageCircle aria-hidden /> Share on WhatsApp
+              </Button>
+            )}
             <Button variant="ghost" disabled={cancel.isPending} onClick={() => setConfirming(true)}>
               Cancel link
             </Button>
           </div>
+          {!showWhatsApp && (
+            <p id="whatsapp-soon" className="text-xs text-muted-foreground">
+              WhatsApp features will be enabled soon.
+            </p>
+          )}
         </>
       ) : (
         <Button disabled={create.isPending} onClick={() => create.mutate()}>

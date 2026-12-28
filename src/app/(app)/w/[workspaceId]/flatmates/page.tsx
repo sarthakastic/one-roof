@@ -8,6 +8,7 @@ import { LoadingRows } from "@/components/layout/states";
 import { InvitePanel } from "@/components/workspaces/invite-panel";
 import { MemberList } from "@/components/workspaces/member-list";
 import { useWorkspace } from "@/components/workspaces/queries";
+import { WHATSAPP_LOGIN } from "@/lib/google-auth";
 
 export default function FlatmatesPage() {
   const { workspaceId } = useParams<{ workspaceId: string }>();
@@ -20,7 +21,9 @@ export default function FlatmatesPage() {
       {me && flat ? (
         <>
           <MyAvailability flatId={workspaceId} myId={me.id} />
-          {flat.role === "admin" && <InvitePanel workspaceId={workspaceId} flatName={flat.name} />}
+          {flat.role === "admin" && (
+            <InvitePanel workspaceId={workspaceId} flatName={flat.name} showWhatsApp={WHATSAPP_LOGIN} />
+          )}
           <MemberList workspaceId={workspaceId} myId={me.id} isAdmin={flat.role === "admin"} />
         </>
       ) : (

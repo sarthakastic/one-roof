@@ -1,6 +1,6 @@
 "use client";
 
-import { Hand } from "lucide-react";
+import { Hand, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -10,9 +10,11 @@ import { Dashboard } from "@/components/dashboard/dashboard";
 import { LoadingRows } from "@/components/layout/states";
 import { QuickAdd } from "@/components/quick-add/quick-add";
 import { RequestsForMe } from "@/components/requests/requests-for-me";
+import { buttonVariants } from "@/components/ui/button";
 import { HistoryList } from "@/components/workspaces/history-list";
 import { PastFlats } from "@/components/workspaces/past-flats";
 import { useWorkspace } from "@/components/workspaces/queries";
+import { cn } from "@/lib/utils";
 import { PROPERTY_TYPES } from "@/lib/workspaces";
 
 export default function FlatHomePage() {
@@ -22,14 +24,25 @@ export default function FlatHomePage() {
 
   return (
     <>
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight break-words">
-          Hi{me ? ` ${me.name}` : ""} <Hand aria-hidden className="wave inline size-6 align-[-0.15em]" />
-        </h1>
-        {flat && (
-          <p className="text-sm text-muted-foreground">
-            {PROPERTY_TYPES[flat.property_type]} in {flat.city}
-          </p>
+      <header className="flex items-start justify-between gap-3">
+        <div className="min-w-0 space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight break-words">
+            Hi{me ? ` ${me.name}` : ""} <Hand aria-hidden className="wave inline size-6 align-[-0.15em]" />
+          </h1>
+          {flat && (
+            <p className="text-sm text-muted-foreground">
+              {PROPERTY_TYPES[flat.property_type]} in {flat.city}
+            </p>
+          )}
+        </div>
+        {/* Only admins can invite. The link is on the Flatmates screen. */}
+        {flat?.role === "admin" && (
+          <Link
+            href={`/w/${workspaceId}/flatmates`}
+            className={cn(buttonVariants({ variant: "outline" }), "h-11 shrink-0 md:h-9")}
+          >
+            <UserPlus aria-hidden /> Invite flatmates
+          </Link>
         )}
       </header>
 

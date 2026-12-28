@@ -88,23 +88,37 @@ describe("JoinFlat", () => {
 });
 
 describe("InvitePanel", () => {
-  it("creates a link to share, and cancels it only after confirming", async () => {
+  const link = { code: "abc", expires_at: "2026-12-29T10:00:00Z" };
+
+  it("creates a link to copy, and cancels it only after confirming", async () => {
     vi.mocked(invites.getInvite).mockResolvedValue(null);
-    vi.mocked(invites.createInvite).mockResolvedValue({ code: "abc", expires_at: "2026-12-29T10:00:00Z" });
+    vi.mocked(invites.createInvite).mockResolvedValue(link);
     vi.mocked(invites.cancelInvite).mockResolvedValue(undefined);
-    show(<InvitePanel workspaceId="flat" flatName="Tom & Co" />);
+    show(<InvitePanel workspaceId="flat" flatName="Tom & Co" showWhatsApp={false} />);
 
     await userEvent.click(await screen.findByRole("button", { name: "Create invite link" }));
     const url = `${window.location.origin}/invite/abc`;
     expect(await screen.findByLabelText("Invite link")).toHaveValue(url);
     expect(screen.getByText(/until 29 December 2026/)).toBeInTheDocument();
-    const share = new URL(screen.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href")!);
-    expect(share.searchParams.get("text")).toBe(`Join Tom & Co on One Roof: ${url}`);
+    const share = screen.getByRole("button", { name: "Share on WhatsApp" });
+    expect(share).toBeDisabled();
+    expect(share).toHaveAccessibleDescription("WhatsApp features will be enabled soon.");
+    await userEvent.click(screen.getByRole("button", { name: "Copy link" }));
+    expect(await screen.findByText("Link copied")).toBeInTheDocument();
+    expect(await navigator.clipboard.readText()).toBe(url);
 
     await userEvent.click(screen.getByRole("button", { name: "Cancel link" }));
     expect(invites.cancelInvite).not.toHaveBeenCalled();
     const dialog = await screen.findByRole("alertdialog");
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel link" }));
     expect(await screen.findByRole("button", { name: "Create invite link" })).toBeInTheDocument();
+  });
+
+  it("shares on WhatsApp once that's turned on", async () => {
+    vi.mocked(invites.getInvite).mockResolvedValue(link);
+    show(<InvitePanel workspaceId="flat" flatName="Tom & Co" showWhatsApp />);
+    const share = new URL((await screen.findByRole("link", { name: "Share on WhatsApp" })).getAttribute("href")!);
+    expect(share.searchParams.get("text")).toBe(`Join Tom & Co on One Roof: ${window.location.origin}/invite/abc`);
+    expect(screen.queryByText(/enabled soon/)).not.toBeInTheDocument();
   });
 });

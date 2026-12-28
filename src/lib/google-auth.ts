@@ -1,7 +1,7 @@
 import { safeNextPath } from "@/lib/next-path";
 import { createClient } from "@/lib/supabase/client";
 
-/** WhatsApp login stays hidden until Meta lets us send codes. */
+/** WhatsApp login, and sharing invites there, stay off until Meta lets us send codes. */
 export const WHATSAPP_LOGIN = process.env.NEXT_PUBLIC_WHATSAPP_LOGIN === "true";
 
 export const CALLBACK_PATH = "/auth/callback";
