@@ -31,7 +31,7 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection title="AI can be wrong">
-        <p>Check what the assistant suggests before you approve it.</p>
+        <p>Check what AI suggests before you approve it.</p>
       </LegalSection>
 
       <LegalSection title="No guarantees">

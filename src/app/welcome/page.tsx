@@ -1,4 +1,12 @@
-import { CalendarDays, House as HouseIcon, ListChecks, Sparkles } from "lucide-react";
+import {
+  CalendarDays,
+  CalendarPlus,
+  House as HouseIcon,
+  ListChecks,
+  MessageCircleQuestion,
+  Mic,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 
 import { House } from "@/components/art/house";
@@ -45,13 +53,33 @@ const FEATURES = [
     mobile: calendarMobile,
     alt: "The Calendar screen: a month with trips, events, favors and chores marked on each day.",
   },
+];
+
+// Only what the AI really does. Keep in step with the assistant.
+const AI_FEATURES = [
   {
-    icon: Sparkles,
-    title: "Just say it",
-    text: "Type or speak in English or Hinglish. You approve before anything is saved.",
-    desktop: askDesktop,
-    mobile: askMobile,
-    alt: "The Ask screen: “Bartan ho gaye” becomes a card that marks the dishes as done once approved.",
+    icon: MessageCircleQuestion,
+    title: "Ask about your flat",
+    example: "Who's home this weekend?",
+    text: "AI looks through your chores, calendar and favors, then answers.",
+  },
+  {
+    icon: CalendarPlus,
+    title: "Add things in one line",
+    example: "Plumber kal 4 baje",
+    text: "AI fills in the event, chore, favor or trip for you to check.",
+  },
+  {
+    icon: ListChecks,
+    title: "Update chores and favors",
+    example: "Bartan ho gaye",
+    text: "AI finds the right card and gets it ready to mark as done.",
+  },
+  {
+    icon: Mic,
+    title: "Speak instead of typing",
+    example: "Ask everyone to buy milk",
+    text: "Tap the mic and talk. AI turns it into text and gets to work.",
   },
 ];
 
@@ -74,7 +102,7 @@ export default function WelcomePage() {
           Live together. Stay in sync.
         </h1>
         <p className="mx-auto max-w-md text-balance text-muted-foreground">
-          One Roof helps flatmates share chores, favors and plans, so nobody has to keep reminding everyone.
+          Share chores, favors and plans with your flatmates, with AI that understands English and Hinglish.
         </p>
         <GetStarted />
       </section>
@@ -99,6 +127,40 @@ export default function WelcomePage() {
           </li>
         ))}
       </ul>
+
+      <section aria-labelledby="ai" className="space-y-10 pt-24 md:space-y-14 md:pt-32">
+        <div className="rise-in space-y-3 text-center">
+          <Sparkles aria-hidden strokeWidth={1.75} className="mx-auto size-7" />
+          <h2 id="ai" className="text-3xl font-semibold tracking-tight text-balance">
+            AI that helps run the flat
+          </h2>
+          <p className="mx-auto max-w-md text-balance text-muted-foreground">
+            Ask or tell it anything about your flat, in English or Hinglish. Nothing is saved until you approve it.
+          </p>
+        </div>
+        <div className="rise-in mx-auto max-w-3xl">
+          <Screenshot
+            desktop={askDesktop}
+            mobile={askMobile}
+            alt="The Ask AI screen: “Bartan ho gaye” becomes a card that marks the dishes as done once approved."
+          />
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {AI_FEATURES.map(({ icon: Icon, title, example, text }) => (
+            <li key={title} className="rise-in space-y-3 rounded-xl border p-5">
+              <Icon aria-hidden strokeWidth={1.75} className="size-6" />
+              <h3 className="font-semibold tracking-tight">{title}</h3>
+              <p className="w-fit rounded-2xl rounded-bl-sm bg-primary px-3 py-1.5 text-sm text-primary-foreground">
+                “{example}”
+              </p>
+              <p className="text-sm text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="text-center text-xs text-balance text-muted-foreground">
+          Uses Google&apos;s Gemini, and only when you ask it to. AI can be wrong, so check before you approve.
+        </p>
+      </section>
 
       <section className="space-y-5 pt-24 pb-10 text-center md:pt-32">
         <h2 className="text-3xl font-semibold tracking-tight text-balance">Bring your flat under one roof</h2>

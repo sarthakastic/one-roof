@@ -70,7 +70,7 @@ beforeEach(() => {
 });
 
 const show = (ui: React.ReactNode) => render(<QueryClientProvider client={client}>{ui}</QueryClientProvider>);
-const box = () => screen.getByLabelText("Quick add");
+const box = () => screen.getByLabelText("Quick add with AI");
 
 /** Types a sentence that the server reads as `result`. */
 async function add(result: Partial<api.Draft>) {

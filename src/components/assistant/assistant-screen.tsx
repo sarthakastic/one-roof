@@ -47,7 +47,7 @@ export function AssistantScreen({ flatId, me }: { flatId: string; me: PersonRef 
     <div className="flex min-h-[calc(100dvh-11.5rem)] flex-col gap-6 md:min-h-[calc(100dvh-5rem)]">
       <header className="flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Ask about your flat</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Ask AI about your flat</h1>
           <p className="text-sm text-muted-foreground">
             Or tell it what to do, like “bartan ho gaye”. Nothing changes until you approve it.
           </p>
@@ -78,7 +78,7 @@ export function AssistantScreen({ flatId, me }: { flatId: string; me: PersonRef 
         ))}
         {isPending && (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Sparkles aria-hidden className="size-4 motion-safe:animate-pulse" /> Working on it…
+            <Sparkles aria-hidden className="size-4 motion-safe:animate-pulse" /> AI is working on it…
           </p>
         )}
         {unanswered && (
@@ -116,7 +116,7 @@ export function AssistantScreen({ flatId, me }: { flatId: string; me: PersonRef 
             ref={input}
             aria-label="Your message"
             aria-describedby="assistant-help"
-            placeholder="Ask, or say what to do"
+            placeholder="Ask AI, or say what to do"
             maxLength={300}
             autoComplete="off"
             enterKeyHint="send"
@@ -151,7 +151,7 @@ function Message({ message, flatId, children }: { message: ChatMessage; flatId: 
     <div className="max-w-[85%] space-y-2">
       {message.text && (
         <p className="w-fit rounded-2xl rounded-bl-sm bg-muted px-4 py-2 break-words whitespace-pre-line">
-          <span className="sr-only">Assistant: </span>
+          <span className="sr-only">AI: </span>
           {message.text}
         </p>
       )}

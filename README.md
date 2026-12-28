@@ -1,6 +1,6 @@
 # One Roof
 
-**Live together. Stay in sync.** A household coordination app for flatmates: chores that take turns, favors, a shared calendar, who's home, and an assistant that understands Hinglish. The backend is in [one-roof-api](https://github.com/sarthakastic/one-roof-api).
+**Live together. Stay in sync.** A household coordination app for flatmates: chores that take turns, favors, a shared calendar, who's home, and an AI assistant that understands Hinglish. The backend is in [one-roof-api](https://github.com/sarthakastic/one-roof-api).
 
 <img src="src/app/welcome/shots/chores-desktop.webp" alt="The chores board" width="640"> <img src="src/app/welcome/shots/home-mobile.webp" alt="The Home screen on a phone" width="190">
 

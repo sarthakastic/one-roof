@@ -80,7 +80,7 @@ it("waits for one answer at a time", async () => {
   vi.mocked(apiFetch).mockReturnValue(new Promise((resolve) => (finish = resolve)));
   show();
   await userEvent.type(box(), "first{Enter}");
-  expect(log().getByText("Working on it…")).toBeInTheDocument();
+  expect(log().getByText("AI is working on it…")).toBeInTheDocument();
   await userEvent.type(box(), "second{Enter}");
   expect(apiFetch).toHaveBeenCalledTimes(1);
   expect(box()).toHaveValue("second");
@@ -130,7 +130,7 @@ it("is still working after leaving and coming back", async () => {
   await userEvent.type(box(), "who is home?{Enter}");
   unmount();
   show();
-  expect(log().getByText("Working on it…")).toBeInTheDocument();
+  expect(log().getByText("AI is working on it…")).toBeInTheDocument();
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   finish(answer("Priya."));
   expect(await log().findByText("Priya.")).toBeInTheDocument();
@@ -145,7 +145,7 @@ it("starts a new chat, and ignores a late answer to the old one", async () => {
   finish(answer("Too late."));
   expect(await screen.findByRole("list", { name: "Things to ask" })).toBeInTheDocument();
   expect(screen.queryByText("Too late.")).not.toBeInTheDocument();
-  expect(screen.queryByText("Working on it…")).not.toBeInTheDocument();
+  expect(screen.queryByText("AI is working on it…")).not.toBeInTheDocument();
 });
 
 it("shows answers as plain text", async () => {

@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "One Roof",
-  description: "Live together. Stay in sync.",
+  description: "Share chores, favors and plans with your flatmates, with AI that understands English and Hinglish.",
 };
 
 export default function RootLayout({

@@ -47,14 +47,14 @@ export default function PrivacyPage() {
 
       <LegalSection title="AI features">
         <p>
-          Quick add, the assistant and voice use Google&apos;s Gemini. They only run when you use them. Google then
+          Quick add, Ask AI and voice use Google&apos;s Gemini. They only run when you use them. Google then
           receives what you type or say, your flatmates&apos; names, and the titles and dates of chores, favors, events
           and trips. It doesn&apos;t receive notes, email addresses, phone numbers or the flat&apos;s address unless
           you type or say them.
         </p>
         <p>
           Google may use what it receives to improve its products, and people may review it, so don&apos;t share
-          anything sensitive. One Roof doesn&apos;t keep your recordings or your chats with the assistant.
+          anything sensitive. One Roof doesn&apos;t keep your recordings or your chats with AI.
         </p>
       </LegalSection>
 

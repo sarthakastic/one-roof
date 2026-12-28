@@ -16,7 +16,7 @@ import { FORM_PATHS, quickAdd } from "@/lib/quick-add";
 
 import { draftKey } from "./use-draft";
 
-const CHAT_BUSY = "The assistant is still answering your last question. Try again in a moment.";
+const CHAT_BUSY = "AI is still answering your last question. Try again in a moment.";
 
 /**
  * Turns a sentence into a filled-in form for the person to check and save. Anything else, like
@@ -68,7 +68,7 @@ export function QuickAdd({ flatId }: { flatId: string }) {
   return (
     <form onSubmit={submit} className="space-y-2 rounded-xl border p-4">
       <Label htmlFor="quick-add">
-        <Sparkles aria-hidden className="size-4" /> Quick add
+        <Sparkles aria-hidden className="size-4" /> Quick add with AI
       </Label>
       <div className="flex flex-wrap gap-2">
         <Input
@@ -111,7 +111,7 @@ export function QuickAdd({ flatId }: { flatId: string }) {
         href={`/w/${flatId}/assistant`}
         className="inline-flex min-h-10 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
       >
-        <MessageCircleQuestion aria-hidden className="size-4" /> Have a question? Ask about your flat
+        <MessageCircleQuestion aria-hidden className="size-4" /> Have a question? Ask AI
       </Link>
     </form>
   );

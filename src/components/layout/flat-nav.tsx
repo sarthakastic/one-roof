@@ -10,7 +10,7 @@ const ITEMS = [
   { path: "/calendar", label: "Calendar", icon: CalendarDays },
   { path: "/requests", label: "Requests", icon: HandHelping },
   { path: "/flatmates", label: "Flatmates", icon: Users },
-  { path: "/assistant", label: "Ask", icon: Sparkles },
+  { path: "/assistant", label: "Ask AI", icon: Sparkles },
   { path: "/history", label: "History", icon: History },
   { path: "/settings", label: "Settings", icon: Settings },
 ];
