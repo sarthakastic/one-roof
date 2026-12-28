@@ -3,6 +3,8 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
+import { CupDrawing } from "@/components/art/drawings";
+import { EmptyState } from "@/components/art/empty-state";
 import { Section } from "@/components/chores/sections";
 import { LoadError, LoadingRows } from "@/components/layout/states";
 import { buttonVariants } from "@/components/ui/button";
@@ -37,15 +39,9 @@ export function RequestsScreen({ flatId, myId }: { flatId: string; myId: string 
   return (
     <div className="space-y-6">
       {nothingOpen ? (
-        <div className="space-y-4 rounded-xl border border-dashed p-6 text-center">
-          <div className="space-y-1">
-            <p className="font-medium">Nobody needs anything right now</p>
-            <p className="text-sm text-muted-foreground">
-              Need milk, a spare key or someone home for a delivery? Ask your flatmates.
-            </p>
-          </div>
-          {askLink}
-        </div>
+        <EmptyState art={<CupDrawing />} title="Nobody needs anything right now" action={askLink}>
+          Need milk, a spare key or someone home for a delivery? Ask your flatmates.
+        </EmptyState>
       ) : (
         askLink
       )}

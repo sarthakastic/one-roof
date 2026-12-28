@@ -1,5 +1,6 @@
 "use client";
 
+import { Hand } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -22,7 +23,9 @@ export default function FlatHomePage() {
   return (
     <>
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight break-words">Hi{me ? ` ${me.name}` : ""} 👋</h1>
+        <h1 className="text-2xl font-semibold tracking-tight break-words">
+          Hi{me ? ` ${me.name}` : ""} <Hand aria-hidden className="wave inline size-6 align-[-0.15em]" />
+        </h1>
         {flat && (
           <p className="text-sm text-muted-foreground">
             {PROPERTY_TYPES[flat.property_type]} in {flat.city}
@@ -32,6 +35,7 @@ export default function FlatHomePage() {
 
       {me ? (
         <>
+          <WhoIsAround flatId={workspaceId} myId={me.id} />
           <QuickAdd flatId={workspaceId} />
           <RequestsForMe flatId={workspaceId} myId={me.id} />
           <Dashboard flatId={workspaceId} me={{ user_id: me.id, name: me.name ?? "You" }} />
@@ -39,8 +43,6 @@ export default function FlatHomePage() {
       ) : (
         <LoadingRows />
       )}
-
-      {me && <WhoIsAround flatId={workspaceId} myId={me.id} />}
 
       <section aria-labelledby="recent" className="space-y-3">
         <div className="flex items-baseline justify-between">

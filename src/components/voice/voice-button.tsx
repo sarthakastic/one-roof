@@ -75,7 +75,13 @@ export function VoiceButton({
       </Button>
       {(state !== "idle" || listen.isPending || problem) && (
         <div className="order-last flex min-h-9 w-full items-center gap-2 text-sm">
-          {recording && <span aria-hidden className="size-2 rounded-full bg-destructive motion-safe:animate-pulse" />}
+          {recording && (
+            <span aria-hidden className="flex h-6 items-center gap-0.5">
+              {[0, 0.4, 0.15, 0.55, 0.3].map((delay) => (
+                <span key={delay} className="voice-bar h-full w-0.75 rounded-full bg-foreground" style={{ animationDelay: `-${delay}s` }} />
+              ))}
+            </span>
+          )}
           <p role={problem ? "alert" : "status"} className={cn("flex-1", problem && state === "idle" && "text-destructive")}>
             {state === "starting" && "Allow the microphone to start…"}
             {recording && "Listening… tap the square when you're done"}

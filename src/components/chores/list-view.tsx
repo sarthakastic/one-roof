@@ -1,5 +1,6 @@
 "use client";
 
+import { CupDrawing } from "@/components/art/drawings";
 import { groupTurns, needsDoingToday, type Turn } from "@/lib/chores";
 
 import type { ViewProps, Whose } from "./chores-screen";
@@ -7,9 +8,9 @@ import { OverdueRows, Section } from "./sections";
 import { TurnRow } from "./turn-row";
 
 const NOTHING_TODAY: Record<Whose, string> = {
-  everyone: "Nothing left for today 🎉",
-  mine: "Nothing for you today 🎉",
-  unassigned: "Nothing unassigned today 🎉",
+  everyone: "Nothing left for today",
+  mine: "Nothing for you today",
+  unassigned: "Nothing unassigned today",
 };
 
 export function ListView({ flatId, board, me, whose, onlyFor, flatmates, onChange }: ViewProps) {
@@ -46,7 +47,8 @@ export function ListView({ flatId, board, me, whose, onlyFor, flatmates, onChang
         {now.length > 0 ? (
           now.map(row)
         ) : (
-          <li className="p-4 text-sm text-muted-foreground">
+          <li className="space-y-3 p-4 text-center text-sm text-muted-foreground">
+            <CupDrawing className="text-foreground" />
             {NOTHING_TODAY[whose]}
           </li>
         )}

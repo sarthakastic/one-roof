@@ -94,7 +94,7 @@ it("shows each open chore in one section", async () => {
 it("ticks a chore off, updates the flat's progress and can undo", async () => {
   show();
   await userEvent.click(await screen.findByRole("checkbox", { name: "Dishes, Today" }));
-  expect(await screen.findByText("Nothing for you today 🎉")).toBeInTheDocument();
+  expect(await screen.findByText("Nothing for you today")).toBeInTheDocument();
   expect(screen.getByText("Next up: Dishes, tomorrow")).toBeInTheDocument();
   expect(section("Flat today").getByText("1 of 3 done")).toBeInTheDocument();
   expect(section("Flat today").getByRole("list", { name: "Done today" })).toHaveTextContent("You did Dishes");

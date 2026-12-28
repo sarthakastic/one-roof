@@ -11,7 +11,7 @@ type Props = Pick<ReturnType<typeof dashboardOf>, "progress" | "doneBy" | "flatm
 export function FlatToday({ progress: { done, total }, doneBy, flatmatesTurns, myId, titleOf }: Props) {
   if (total === 0 && doneBy.length === 0 && flatmatesTurns.length === 0) return null;
   const name = (person: PersonRef) => (person.user_id === myId ? "You" : person.name);
-  const summary = done === total ? `All ${total} done 🎉` : `${done} of ${total} done`;
+  const summary = done === total ? `All ${total} done` : `${done} of ${total} done`;
 
   return (
     <section aria-labelledby="flat-today" className="space-y-2">

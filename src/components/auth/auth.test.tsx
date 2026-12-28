@@ -43,6 +43,7 @@ describe("LoginForm", () => {
     auth.signInWithOAuth.mockResolvedValue({ error: null });
     show(<LoginForm showWhatsApp={false} />);
     expect(screen.queryByLabelText("WhatsApp number")).not.toBeInTheDocument();
+    expect(screen.getByText("WhatsApp login and WhatsApp bot coming soon")).toBeInTheDocument();
 
     await userEvent.click(google());
     expect(auth.signInWithOAuth).toHaveBeenCalledWith({

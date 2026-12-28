@@ -86,7 +86,23 @@ it("describes people, with being away first", () => {
 it("shows on Home who is away", async () => {
   people = [person(asha), person(rahul, { away: [{ id: "1", starts_on: today, ends_on: "2026-12-29", note: "Goa" }] })];
   show(<WhoIsAround flatId="flat" myId="asha" />);
-  expect(await screen.findByRole("link")).toHaveTextContent("2 people live hereRahul: Away until tomorrow · Goa");
+  const link = await screen.findByRole("link");
+  expect(link).toHaveTextContent("1 of 2 aroundRahul: Away until tomorrow · Goa");
+  // One window each, and only the person at home has theirs lit.
+  const lit = (initial: string) => within(link).getByText(initial).previousElementSibling?.classList.contains("fill-background");
+  expect([lit("A"), lit("R")]).toEqual([true, false]);
+});
+
+it("says on Home when the day's chores are done", async () => {
+  turns = [turn("t", today)];
+  const { unmount } = show(<WhoIsAround flatId="flat" myId="asha" />);
+  expect(await screen.findByText("2 people live here")).toBeInTheDocument();
+  expect(screen.queryByText("Today's chores are all done.")).not.toBeInTheDocument();
+  unmount();
+
+  turns = [turn("t", today, { status: "done", closed_by: asha, closed_at: "2026-12-28T08:00:00Z" })];
+  show(<WhoIsAround flatId="flat" myId="asha" />);
+  expect(await screen.findByText("Today's chores are all done.")).toBeInTheDocument();
 });
 
 it("saves a status with a message", async () => {

@@ -26,7 +26,7 @@ import { TodayLabel } from "./today-label";
 const STAGE_IDS = Object.keys(STAGES) as Stage[];
 const EMPTY: Record<Stage, string> = {
   upcoming: "Nothing coming up",
-  todo: "All caught up 🎉",
+  todo: "All caught up",
   doing: "Nobody has started anything",
   done: "Nothing finished yet today",
 };
@@ -174,7 +174,7 @@ export function BoardView({ flatId, board, me, onlyFor, flatmates, onChange }: V
       </div>
       <DragOverlay dropAnimation={null} modifiers={[belowPointer]} style={{ width: "max-content", height: "auto", maxWidth: "16rem" }}>
         {dragging && (
-          <div className="truncate rounded-xl border bg-background px-4 py-2 text-sm font-medium shadow-lg">
+          <div className="truncate rounded-xl border bg-background px-4 py-2 text-sm font-medium shadow-lg motion-safe:rotate-2">
             {titleOf(dragging)}
           </div>
         )}

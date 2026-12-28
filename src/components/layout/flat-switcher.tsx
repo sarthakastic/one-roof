@@ -3,6 +3,7 @@
 import { Check, ChevronsUpDown, House, LogOut, Plus, Settings, UserRound } from "lucide-react";
 import Link from "next/link";
 
+import { Logo } from "@/components/art/logo";
 import { useSignOut } from "@/components/auth/use-sign-out";
 import {
   DropdownMenu,
@@ -22,13 +23,14 @@ export function FlatSwitcher({ current }: { current: { id: string; name: string 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`${current.name}. Switch flat or open account menu`}
+        aria-label={`One Roof, ${current.name}. Switch flat or open account menu`}
         className="flex min-h-11 w-full max-w-full items-center gap-2 rounded-lg px-2 text-left outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary">
-          🏠
+        <Logo />
+        <span className="min-w-0 flex-1 leading-tight">
+          <span className="block font-semibold tracking-tight">One Roof</span>
+          <span className="block truncate text-sm text-muted-foreground">{current.name}</span>
         </span>
-        <span className="min-w-0 flex-1 truncate font-medium">{current.name}</span>
         <ChevronsUpDown aria-hidden className="size-4 shrink-0 text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">

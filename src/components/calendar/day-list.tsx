@@ -1,6 +1,8 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
+import { CalendarDrawing } from "@/components/art/drawings";
+import { EmptyState } from "@/components/art/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { buttonVariants } from "@/components/ui/button";
 import { addDays, CHORE_DAYS_AHEAD, KINDS, type CalendarItem } from "@/lib/calendar";
@@ -31,9 +33,7 @@ export function DayList({ flatId, date, today, items, loading, filtered }: Props
       {loading ? (
         <Skeleton role="status" aria-label="Loading" className="h-14 w-full rounded-xl" />
       ) : items.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-4 text-sm text-muted-foreground">
-          {filtered ? "Nothing here with these filters." : "Nothing planned."}
-        </p>
+        <EmptyState art={<CalendarDrawing />} title={filtered ? "Nothing here with these filters." : "Nothing planned."} />
       ) : (
         <ul className="divide-y rounded-xl border">
           {items.map((item) => (

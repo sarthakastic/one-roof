@@ -128,3 +128,126 @@
     @apply font-sans;
   }
 }
+
+/* Drawings. Without an animation everything shows its finished state, so turning motion off is enough. */
+@media (prefers-reduced-motion: no-preference) {
+  .house-smoke {
+    animation: smoke 3.2s ease-out infinite both;
+  }
+  .house-entrance .house-outline {
+    animation: draw 1.3s ease-out backwards;
+  }
+  .house-entrance .house-body {
+    animation: appear 0.5s ease-out 1.1s backwards;
+  }
+  .house-entrance .house-window {
+    animation: appear 0.35s ease-out backwards;
+  }
+  .drawing-breath {
+    transform-origin: 50% 80%;
+    animation: breathe 3.5s ease-in-out infinite alternate;
+  }
+  .drawing-sweep {
+    transform-origin: 65% 10%;
+    animation: sweep 1.1s ease-in-out 3 alternate;
+  }
+  .drawing-door {
+    transform-origin: 33% 50%;
+    animation: open-door 0.9s ease-out 0.5s forwards;
+  }
+  .tick {
+    stroke-dasharray: 1;
+    animation: draw 0.25s ease-out;
+  }
+  .crossed-out {
+    animation: cross-out 0.35s ease-out;
+  }
+  .voice-bar {
+    animation: voice 0.7s ease-in-out infinite alternate;
+  }
+  .wave {
+    transform-origin: 60% 90%;
+    animation: wave 0.35s ease-in-out 0.4s 4 alternate;
+  }
+  @supports (animation-timeline: view()) {
+    .rise-in {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+.house-outline {
+  stroke-dasharray: 1;
+}
+/* A line through the title that can grow from left to right. */
+.crossed-out {
+  background: linear-gradient(currentColor, currentColor) 0 55% / 100% 1px no-repeat;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes smoke {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  40% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes breathe {
+  to {
+    transform: scaleY(1.06);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes open-door {
+  to {
+    transform: scaleX(0.55) skewY(9deg);
+  }
+}
+@keyframes cross-out {
+  from {
+    background-size: 0 1px;
+  }
+}
+@keyframes voice {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+@keyframes wave {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}

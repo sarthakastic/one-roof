@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect } from "react";
 
+import { CatDrawing } from "@/components/art/drawings";
+import { EmptyState } from "@/components/art/empty-state";
 import { LoadError, LoadingRows } from "@/components/layout/states";
 import { Button } from "@/components/ui/button";
 import { dayLabel, formatTime } from "@/lib/history";
@@ -28,12 +30,9 @@ export function NotificationList({ flatId }: { flatId: string }) {
 
   if (items.length === 0) {
     return (
-      <div className="space-y-1 rounded-xl border border-dashed p-6 text-center">
-        <p className="font-medium">Nothing yet</p>
-        <p className="text-sm text-muted-foreground">
-          You&apos;ll hear here when a flatmate asks for a favor, helps you out or gives you a chore.
-        </p>
-      </div>
+      <EmptyState art={<CatDrawing />} title="Nothing yet">
+        You&apos;ll hear here when a flatmate asks for a favor, helps you out or gives you a chore.
+      </EmptyState>
     );
   }
 

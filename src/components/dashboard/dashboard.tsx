@@ -3,6 +3,9 @@
 import { Plus } from "lucide-react";
 import Link from "next/link";
 
+import { BroomDrawing, CupDrawing } from "@/components/art/drawings";
+import { EmptyState } from "@/components/art/empty-state";
+import { ChoreTitleIcon } from "@/components/chores/chore-title-icon";
 import { CoverRequests } from "@/components/chores/cover-requests";
 import { useChangeTurn, useChoreBoard } from "@/components/chores/queries";
 import { OverdueRows, Section } from "@/components/chores/sections";
@@ -30,15 +33,17 @@ export function Dashboard({ flatId, me }: { flatId: string; me: PersonRef }) {
 
   if (board.chores.length === 0) {
     return (
-      <div className="space-y-4 rounded-xl border border-dashed p-6 text-center">
-        <div className="space-y-1">
-          <p className="font-medium">Set up your first chore</p>
-          <p className="text-sm text-muted-foreground">Then you&apos;ll see here whose turn it is each day.</p>
-        </div>
-        <Link href={`/w/${flatId}/chores/new`} className={cn(buttonVariants({ size: "lg" }))}>
-          <Plus aria-hidden /> Add a chore
-        </Link>
-      </div>
+      <EmptyState
+        art={<BroomDrawing />}
+        title="Set up your first chore"
+        action={
+          <Link href={`/w/${flatId}/chores/new`} className={cn(buttonVariants({ size: "lg" }))}>
+            <Plus aria-hidden /> Add a chore
+          </Link>
+        }
+      >
+        Then you&apos;ll see here whose turn it is each day.
+      </EmptyState>
     );
   }
 
@@ -98,8 +103,9 @@ export function Dashboard({ flatId, me }: { flatId: string; me: PersonRef }) {
         {myTurns.length > 0 ? (
           myTurns.map(row)
         ) : (
-          <li className="space-y-1 p-4 text-sm">
-            <p>Nothing for you today 🎉</p>
+          <li className="space-y-1 p-4 text-center text-sm">
+            <CupDrawing className="mb-3" />
+            <p>Nothing for you today</p>
             {myNext && (
               <p className="text-muted-foreground">
                 Next up: {titleOf(myNext)}, {dueLabel(myNext.due_date, today).toLowerCase()}
@@ -116,6 +122,7 @@ export function Dashboard({ flatId, me }: { flatId: string; me: PersonRef }) {
             const late = turn.due_date < today;
             return (
               <li key={turn.id} className="flex items-center gap-3 px-4 py-3">
+                <ChoreTitleIcon title={titleOf(turn)} />
                 <div className="min-w-0 flex-1">
                   <Link href={hrefOf(turn)} className="font-medium break-words hover:underline">
                     {titleOf(turn)}

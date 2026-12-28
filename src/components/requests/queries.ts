@@ -42,7 +42,7 @@ const DONE_MESSAGE: Record<RequestAction, (request: FavorRequest) => string> = {
   accept: (r) => `Thanks! ${r.requester.name} knows you're on it`,
   decline: () => "OK. Everyone can offer now",
   release: () => "OK. Everyone can offer now",
-  done: (r) => `“${r.title}” is done 🎉`,
+  done: (r) => `“${r.title}” is done`,
   cancel: (r) => `“${r.title}” is closed`,
   reopen: (r) => `“${r.title}” is open again`,
 };

@@ -19,6 +19,8 @@ import { MemberAvatar } from "@/components/workspaces/member-avatar";
 import { describeWho, dueLabel, moveTo, needsDoingToday, STAGES, type PersonRef, type Stage, type Turn, type TurnChange } from "@/lib/chores";
 import { cn } from "@/lib/utils";
 
+import { ChoreTitleIcon } from "./chore-title-icon";
+
 type Props = {
   turn: Turn;
   stage: Stage;
@@ -72,13 +74,16 @@ export function BoardCard({
         isDragging && "opacity-40",
       )}
     >
-      <Link
-        href={href}
-        draggable={false}
-        className={cn("font-medium break-words hover:underline", done && "text-muted-foreground line-through")}
-      >
-        {title}
-      </Link>
+      <div className="flex items-start gap-2">
+        <ChoreTitleIcon title={title} className={cn("mt-0.5", done && "text-muted-foreground")} />
+        <Link
+          href={href}
+          draggable={false}
+          className={cn("min-w-0 font-medium break-words hover:underline", done && "text-muted-foreground line-through")}
+        >
+          {title}
+        </Link>
+      </div>
       <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
         <span className="flex min-w-0 items-center gap-2">
           {person && <MemberAvatar name={person.name} className="size-6 text-[0.625rem]" />}

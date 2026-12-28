@@ -4,6 +4,8 @@ import { Columns3, List, Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
+import { BroomDrawing } from "@/components/art/drawings";
+import { EmptyState } from "@/components/art/empty-state";
 import { LoadError, LoadingRows } from "@/components/layout/states";
 import { buttonVariants } from "@/components/ui/button";
 import { useMembers } from "@/components/workspaces/queries";
@@ -47,15 +49,9 @@ export function ChoresScreen({ flatId, me }: { flatId: string; me: PersonRef }) 
 
   if (board.chores.length === 0) {
     return (
-      <div className="space-y-4 rounded-xl border border-dashed p-6 text-center">
-        <div className="space-y-1">
-          <p className="font-medium">No chores yet</p>
-          <p className="text-sm text-muted-foreground">
-            Add dishes, bins or cleaning, and One Roof will keep track of whose turn it is.
-          </p>
-        </div>
-        {addLink}
-      </div>
+      <EmptyState art={<BroomDrawing />} title="No chores yet" action={addLink}>
+        Add dishes, bins or cleaning, and One Roof will keep track of whose turn it is.
+      </EmptyState>
     );
   }
 

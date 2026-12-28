@@ -104,7 +104,7 @@ it("takes a request, finishes it and undoes that", async () => {
   await userEvent.click(await screen.findByRole("button", { name: "I'll do it: Milk" }));
   expect(await screen.findByText("Thanks! Rahul knows you're on it")).toBeInTheDocument();
   await userEvent.click(button("Mark as done: Milk"));
-  expect(await screen.findByText("“Milk” is done 🎉")).toBeInTheDocument();
+  expect(await screen.findByText("“Milk” is done")).toBeInTheDocument();
   expect(section("Closed in the last 2 weeks").getByText("Milk")).toBeInTheDocument();
 
   await userEvent.click(button("Undo"));

@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageCircle } from "lucide-react";
 import { useState } from "react";
 
 import { AuthShell } from "@/components/auth/auth-shell";
@@ -42,7 +43,14 @@ export function LoginForm({ error, showWhatsApp }: Props) {
           )}
         </>
       )}
-      {showWhatsApp && <WhatsAppLogin onStepChange={(step) => setEnteringCode(step === "code")} />}
+      {showWhatsApp ? (
+        <WhatsAppLogin onStepChange={(step) => setEnteringCode(step === "code")} />
+      ) : (
+        <p className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-center text-sm text-muted-foreground">
+          <MessageCircle aria-hidden className="size-4 shrink-0" />
+          WhatsApp login and WhatsApp bot coming soon
+        </p>
+      )}
     </AuthShell>
   );
 }

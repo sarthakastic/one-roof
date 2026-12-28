@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { toast } from "sonner";
 
+import { DoorDrawing } from "@/components/art/drawings";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { ME_KEY } from "@/components/auth/use-me";
 import { LoadError, LoadingRows } from "@/components/layout/states";
@@ -84,6 +85,7 @@ export function JoinFlat({ code }: { code: string }) {
   }
   return (
     <AuthShell
+      art={<DoorDrawing className="mb-4" />}
       title={`Join ${data.workspace_name}`}
       description={`${data.inviter_name} invited you to their flat on One Roof.`}
     >
