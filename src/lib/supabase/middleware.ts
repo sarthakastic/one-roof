@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { CALLBACK_PATH } from "@/lib/google-auth";
 import { safeNextPath, withNext } from "@/lib/next-path";
 
-const PUBLIC_PATHS = ["/login", "/invite"];
+const PUBLIC_PATHS = ["/login", "/invite", "/welcome", "/privacy", "/terms"];
 
 export async function updateSession(request: NextRequest) {
   // The callback reads and writes the login cookies itself. Refreshing them here could undo that.
@@ -39,6 +39,11 @@ export async function updateSession(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const isPublic = PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 
+  // Visitors see the home page at the site's own address.
+  if (!user && path === "/") {
+    const home = NextResponse.rewrite(new URL("/welcome", request.url), { request });
+    return keepCookies(response, home);
+  }
   if (!user && !isPublic) {
     return redirectPreservingCookies(request, response, withNext("/login", path + request.nextUrl.search));
   }
@@ -50,7 +55,10 @@ export async function updateSession(request: NextRequest) {
 }
 
 function redirectPreservingCookies(request: NextRequest, response: NextResponse, path: string) {
-  const redirect = NextResponse.redirect(new URL(path, request.url));
-  response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
-  return redirect;
+  return keepCookies(response, NextResponse.redirect(new URL(path, request.url)));
+}
+
+function keepCookies(from: NextResponse, to: NextResponse) {
+  from.cookies.getAll().forEach((cookie) => to.cookies.set(cookie));
+  return to;
 }

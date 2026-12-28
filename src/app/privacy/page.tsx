@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+
+import { LegalPage, LegalSection } from "@/components/legal/legal-page";
+import { WHATSAPP_LOGIN } from "@/lib/google-auth";
+
+export const metadata: Metadata = { title: "Privacy · One Roof" };
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage title="Privacy" updated="28 December 2026">
+      <LegalSection title="In short">
+        <p>
+          One Roof keeps what your flat needs to run together. There are no ads or tracking, and your details are
+          never sold.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="What we keep">
+        <ul>
+          <li>
+            <strong>Your account:</strong> the name you choose and your Google email address
+            {WHATSAPP_LOGIN && ", or your WhatsApp number if you log in with it"}.
+          </li>
+          <li>
+            <strong>Your flat:</strong> its name, type, city and, if someone adds it, its address.
+          </li>
+          <li>
+            <strong>What you add:</strong> chores, favors, events, days away, statuses and notes.
+          </li>
+          <li>
+            <strong>History:</strong> who did what in the flat, and when.
+          </li>
+          <li>
+            <strong>On your device:</strong> cookies that keep you logged in, and small settings such as the last flat
+            you opened.
+          </li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="Who can see it">
+        <ul>
+          <li>Flatmates see your name and what you add to the flat. They can&apos;t see your email or phone number.</li>
+          <li>Someone who moves out can still see the flat&apos;s history up to the day they left.</li>
+          <li>Anyone with an invite link can see the flat&apos;s name and who invited them.</li>
+        </ul>
+      </LegalSection>
+
+      <LegalSection title="AI features">
+        <p>
+          Quick add, the assistant and voice use Google&apos;s Gemini. They only run when you use them. Google then
+          receives what you type or say, your flatmates&apos; names, and the titles and dates of chores, favors, events
+          and trips. It doesn&apos;t receive notes, email addresses, phone numbers or the flat&apos;s address unless
+          you type or say them.
+        </p>
+        <p>
+          Google may use what it receives to improve its products, and people may review it, so don&apos;t share
+          anything sensitive. One Roof doesn&apos;t keep your recordings or your chats with the assistant.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Companies that help run One Roof">
+        <p>
+          Supabase handles login. Google handles Google login and the AI features.
+          {WHATSAPP_LOGIN && " Meta delivers login codes on WhatsApp."} Hosting companies run the website and store its
+          data. Some of them may handle data outside India.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Deleting your account">
+        <p>
+          You can do this yourself in Account settings. Your login, email, phone number and profile name are erased, and
+          you leave all your flats.
+        </p>
+        <p>
+          <strong>The flat&apos;s history stays</strong>, because it belongs to everyone who lived there. It includes
+          your name as it was written at the time, and what you added to the flat. Copies in backups go when those
+          backups expire.
+        </p>
+      </LegalSection>
+    </LegalPage>
+  );
+}

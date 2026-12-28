@@ -1,3 +1,4 @@
+import { LegalLinks } from "@/components/legal/legal-links";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 type Props = {
@@ -23,6 +24,7 @@ export function AuthShell({ title, description, children }: Props) {
         <CardContent>{children}</CardContent>
       </Card>
       <p className="mt-6 text-center text-xs text-muted-foreground">Live together. Stay in sync.</p>
+      <LegalLinks className="mt-2" />
     </main>
   );
 }

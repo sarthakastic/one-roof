@@ -64,3 +64,5 @@ export const getMe = () => apiFetch<Me>("/me");
 
 export const updateMe = (data: { name?: string; avatar_url?: string | null }) =>
   apiFetch<Me>("/me", { method: "PATCH", body: JSON.stringify(data) });
+
+export const deleteMe = () => apiFetch<void>("/me", { method: "DELETE" });
