@@ -47,7 +47,7 @@ describe("JoinFlat", () => {
     vi.mocked(invites.previewInvite).mockResolvedValue(preview);
     show(<JoinFlat code="abc" />);
     expect(await screen.findByText("Join Sunrise 402")).toBeInTheDocument();
-    expect(screen.getByText("You'll log in with WhatsApp first.")).toBeInTheDocument();
+    expect(screen.getByText("You'll log in first.")).toBeInTheDocument();
     await join();
     await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/login?next=%2Finvite%2Fabc"));
     expect(invites.joinInvite).not.toHaveBeenCalled();
@@ -99,7 +99,7 @@ describe("InvitePanel", () => {
     expect(await screen.findByLabelText("Invite link")).toHaveValue(url);
     expect(screen.getByText(/until 29 December 2026/)).toBeInTheDocument();
     const share = new URL(screen.getByRole("link", { name: "Share on WhatsApp" }).getAttribute("href")!);
-    expect(share.searchParams.get("text")).toBe(`Join Tom & Co on FlatOps: ${url}`);
+    expect(share.searchParams.get("text")).toBe(`Join Tom & Co on One Roof: ${url}`);
 
     await userEvent.click(screen.getByRole("button", { name: "Cancel link" }));
     expect(invites.cancelInvite).not.toHaveBeenCalled();

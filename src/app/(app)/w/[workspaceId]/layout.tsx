@@ -9,6 +9,8 @@ import { FlatNav } from "@/components/layout/flat-nav";
 import { FlatSwitcher } from "@/components/layout/flat-switcher";
 import { PageShell } from "@/components/layout/page-shell";
 import { LoadError, LoadingRows } from "@/components/layout/states";
+import { NotificationBell } from "@/components/notifications/notification-bell";
+import { useRefreshOnNews } from "@/components/notifications/queries";
 import { buttonVariants } from "@/components/ui/button";
 import { useWorkspace } from "@/components/workspaces/queries";
 import { ApiError } from "@/lib/api";
@@ -17,6 +19,7 @@ import { cn } from "@/lib/utils";
 
 export default function FlatLayout({ children }: { children: React.ReactNode }) {
   const { workspaceId } = useParams<{ workspaceId: string }>();
+  useRefreshOnNews(workspaceId);
   useMe(); // people without a name go to profile setup first
   const { data: flat, error, refetch } = useWorkspace(workspaceId);
   const status = error instanceof ApiError ? error.status : null;
@@ -53,16 +56,25 @@ export default function FlatLayout({ children }: { children: React.ReactNode }) 
     );
   }
 
-  return (
-    <div className="min-h-dvh md:grid md:grid-cols-[15rem_1fr]">
-      <aside className="sticky top-0 hidden h-dvh space-y-4 border-r p-3 md:block">
+  const topBar = (
+    <div className="flex items-center gap-1">
+      <div className="min-w-0 flex-1">
         <FlatSwitcher current={flat} />
+      </div>
+      <NotificationBell flatId={workspaceId} />
+    </div>
+  );
+
+  return (
+    <div className="min-h-dvh md:grid md:grid-cols-[17rem_1fr]">
+      <aside className="sticky top-0 hidden h-dvh space-y-4 border-r p-3 md:block">
+        {topBar}
         <FlatNav workspaceId={workspaceId} variant="sidebar" />
       </aside>
       <header className="sticky top-0 z-10 border-b bg-background px-2 py-1 md:hidden">
-        <FlatSwitcher current={flat} />
+        {topBar}
       </header>
-      <main className="mx-auto w-full max-w-2xl space-y-6 px-4 pt-6 pb-24 md:px-8 md:py-10">{children}</main>
+      <main className="mx-auto w-full max-w-2xl space-y-6 has-data-wide:max-w-6xl px-4 pt-6 pb-24 md:px-8 md:py-10">{children}</main>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
         <FlatNav workspaceId={workspaceId} variant="bar" />
       </div>

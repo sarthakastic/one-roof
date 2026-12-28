@@ -34,7 +34,7 @@ export default function FlatsPage() {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-muted-foreground">You don&apos;t live in a flat on FlatOps right now.</p>
+            <p className="text-sm text-muted-foreground">You don&apos;t live in a flat on One Roof right now.</p>
           )}
           <Link href="/onboarding/flat" className={cn(buttonVariants({ variant: "outline" }))}>
             Create a flat

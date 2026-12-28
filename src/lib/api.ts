@@ -52,7 +52,8 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
 export type Me = {
   id: string;
-  phone: string;
+  phone: string | null;
+  email: string | null;
   name: string | null;
   avatar_url: string | null;
   needs_profile: boolean;

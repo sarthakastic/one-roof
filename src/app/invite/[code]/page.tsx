@@ -4,7 +4,7 @@ import { JoinFlat } from "@/components/workspaces/join-flat";
 
 // WhatsApp shows this title when the link is shared, so it stays generic.
 export const metadata: Metadata = {
-  title: "You're invited to a flat on FlatOps",
+  title: "You're invited to a flat on One Roof",
   description: "Open the link to join your flatmates.",
   robots: { index: false, follow: false },
   referrer: "no-referrer",

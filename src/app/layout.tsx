@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FlatOps",
+  title: "One Roof",
   description: "Live together. Stay in sync.",
 };
 
@@ -29,7 +29,7 @@ export default function RootLayout({
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="antialiased">
         <Providers>{children}</Providers>
-        <Toaster position="top-center" theme="light" richColors />
+        <Toaster position="top-center" mobileOffset={{ bottom: 72 }} theme="light" richColors />
       </body>
     </html>
   );

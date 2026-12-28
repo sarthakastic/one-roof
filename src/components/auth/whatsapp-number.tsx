@@ -1,0 +1,95 @@
+"use client";
+
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { OtpField } from "@/components/auth/otp-field";
+import { PhoneField } from "@/components/auth/phone-field";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { getMe, type Me } from "@/lib/api";
+import { formatIndianPhone, isValidIndianMobile, toE164 } from "@/lib/phone";
+import { createClient } from "@/lib/supabase/client";
+
+/** Adds or changes the number on the same account, so flats and history stay. */
+export function WhatsAppNumber({ me, setMe }: { me: Me; setMe: (me: Me) => void }) {
+  const [step, setStep] = useState<"idle" | "phone" | "code">("idle");
+  const [digits, setDigits] = useState("");
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const supabase = createClient();
+  const newPhone = toE164(digits);
+
+  async function sendCode(e: React.FormEvent) {
+    e.preventDefault();
+    if (newPhone === me.phone) {
+      toast.error("That's already your number");
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ phone: newPhone });
+    setBusy(false);
+    if (error) return toast.error(error.message);
+    setCode("");
+    setStep("code");
+    toast.success("Code sent on WhatsApp");
+  }
+
+  async function verify(token: string) {
+    setBusy(true);
+    const { error } = await supabase.auth.verifyOtp({ phone: newPhone, token, type: "phone_change" });
+    if (error) {
+      setBusy(false);
+      setCode("");
+      return toast.error(error.message);
+    }
+    await supabase.auth.refreshSession();
+    setMe(await getMe());
+    setBusy(false);
+    setStep("idle");
+    setDigits("");
+    toast.success("WhatsApp number saved");
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>WhatsApp number</CardTitle>
+        <CardDescription>You can also log in with this number.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {me.phone && <p className="text-sm font-medium">{formatIndianPhone(me.phone)}</p>}
+
+        {step === "idle" && (
+          <Button variant="outline" onClick={() => setStep("phone")}>
+            {me.phone ? "Change number" : "Add number"}
+          </Button>
+        )}
+
+        {step === "phone" && (
+          <form className="space-y-3" onSubmit={sendCode}>
+            <PhoneField id="new-phone" label="WhatsApp number" value={digits} onChange={setDigits} disabled={busy} />
+            <div className="flex gap-2">
+              <Button type="submit" disabled={busy || !isValidIndianMobile(digits)}>
+                {busy ? "Sending…" : "Send code"}
+              </Button>
+              <Button type="button" variant="ghost" onClick={() => setStep("idle")}>
+                Cancel
+              </Button>
+            </div>
+          </form>
+        )}
+
+        {step === "code" && (
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">Enter the code sent to {formatIndianPhone(newPhone)}</p>
+            <OtpField value={code} onChange={setCode} onComplete={verify} disabled={busy} />
+            <Button variant="ghost" onClick={() => setStep("phone")} disabled={busy}>
+              Use a different number
+            </Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}

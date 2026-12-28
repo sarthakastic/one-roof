@@ -2,7 +2,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { AuthShell } from "@/components/auth/auth-shell";
@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { errorMessage, updateMe } from "@/lib/api";
 import { currentNextPath } from "@/lib/next-path";
+import { createClient } from "@/lib/supabase/client";
 
 export default function ProfileOnboardingPage() {
   const router = useRouter();
@@ -19,6 +20,20 @@ export default function ProfileOnboardingPage() {
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const trimmed = name.trim();
+
+  // Suggest the name on their Google account, unless they've started typing.
+  useEffect(() => {
+    let left = false;
+    createClient()
+      .auth.getSession()
+      .then(({ data }) => {
+        const suggested = data.session?.user.user_metadata?.full_name;
+        if (!left && typeof suggested === "string") setName((typed) => typed || suggested.trim().slice(0, 50));
+      });
+    return () => {
+      left = true;
+    };
+  }, []);
 
   async function save(e: React.FormEvent) {
     e.preventDefault();

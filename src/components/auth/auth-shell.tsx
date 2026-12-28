@@ -13,7 +13,7 @@ export function AuthShell({ title, description, children }: Props) {
         <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-lg text-primary-foreground">
           🏠
         </span>
-        <span className="text-xl font-semibold tracking-tight">FlatOps</span>
+        <span className="text-xl font-semibold tracking-tight">One Roof</span>
       </div>
       <Card className="w-full max-w-sm">
         <CardHeader>

@@ -70,7 +70,7 @@ export function JoinFlat({ code }: { code: string }) {
     return (
       <AuthShell title="This invite doesn't work" description={`${error.message}. Ask your flatmate for a new one.`}>
         <Link href="/" className={cn(buttonVariants({ variant: "outline" }), "w-full")}>
-          Go to FlatOps
+          Go to One Roof
         </Link>
       </AuthShell>
     );
@@ -85,13 +85,13 @@ export function JoinFlat({ code }: { code: string }) {
   return (
     <AuthShell
       title={`Join ${data.workspace_name}`}
-      description={`${data.inviter_name} invited you to their flat on FlatOps.`}
+      description={`${data.inviter_name} invited you to their flat on One Roof.`}
     >
       <Button className="w-full" size="lg" disabled={join.isPending} onClick={() => join.mutate()}>
         {join.isPending ? "Joining…" : "Join flat"}
       </Button>
       {!data.loggedIn && (
-        <p className="mt-3 text-center text-sm text-muted-foreground">You&apos;ll log in with WhatsApp first.</p>
+        <p className="mt-3 text-center text-sm text-muted-foreground">You&apos;ll log in first.</p>
       )}
     </AuthShell>
   );

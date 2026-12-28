@@ -4,17 +4,20 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 
 import { useMe } from "@/components/auth/use-me";
+import { WhoIsAround } from "@/components/availability/who-is-around";
+import { Dashboard } from "@/components/dashboard/dashboard";
+import { LoadingRows } from "@/components/layout/states";
+import { QuickAdd } from "@/components/quick-add/quick-add";
+import { RequestsForMe } from "@/components/requests/requests-for-me";
 import { HistoryList } from "@/components/workspaces/history-list";
-import { MemberAvatar } from "@/components/workspaces/member-avatar";
 import { PastFlats } from "@/components/workspaces/past-flats";
-import { useMembers, useWorkspace } from "@/components/workspaces/queries";
+import { useWorkspace } from "@/components/workspaces/queries";
 import { PROPERTY_TYPES } from "@/lib/workspaces";
 
 export default function FlatHomePage() {
   const { workspaceId } = useParams<{ workspaceId: string }>();
   const { me } = useMe();
   const { data: flat } = useWorkspace(workspaceId);
-  const { data: members } = useMembers(workspaceId);
 
   return (
     <>
@@ -27,21 +30,17 @@ export default function FlatHomePage() {
         )}
       </header>
 
-      {members && (
-        <Link
-          href={`/w/${workspaceId}/flatmates`}
-          className="flex items-center gap-3 rounded-xl border p-4 hover:bg-muted"
-        >
-          <span aria-hidden className="flex -space-x-2">
-            {members.slice(0, 4).map((m) => (
-              <MemberAvatar key={m.user_id} name={m.name} className="ring-2 ring-background" />
-            ))}
-          </span>
-          <span className="text-sm">
-            {members.length === 1 ? "Just you so far" : `${members.length} people live here`}
-          </span>
-        </Link>
+      {me ? (
+        <>
+          <QuickAdd flatId={workspaceId} />
+          <RequestsForMe flatId={workspaceId} myId={me.id} />
+          <Dashboard flatId={workspaceId} me={{ user_id: me.id, name: me.name ?? "You" }} />
+        </>
+      ) : (
+        <LoadingRows />
       )}
+
+      {me && <WhoIsAround flatId={workspaceId} myId={me.id} />}
 
       <section aria-labelledby="recent" className="space-y-3">
         <div className="flex items-baseline justify-between">

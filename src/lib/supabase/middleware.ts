@@ -1,11 +1,15 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { CALLBACK_PATH } from "@/lib/google-auth";
 import { safeNextPath, withNext } from "@/lib/next-path";
 
 const PUBLIC_PATHS = ["/login", "/invite"];
 
 export async function updateSession(request: NextRequest) {
+  // The callback reads and writes the login cookies itself. Refreshing them here could undo that.
+  if (request.nextUrl.pathname === CALLBACK_PATH) return NextResponse.next({ request });
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

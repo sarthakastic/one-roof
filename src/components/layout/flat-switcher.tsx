@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronsUpDown, House, LogOut, Plus, UserRound } from "lucide-react";
+import { Check, ChevronsUpDown, House, LogOut, Plus, Settings, UserRound } from "lucide-react";
 import Link from "next/link";
 
 import { useSignOut } from "@/components/auth/use-sign-out";
@@ -42,6 +42,9 @@ export function FlatSwitcher({ current }: { current: { id: string; name: string 
           ))}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuItem render={<Link href={`/w/${current.id}/settings`} />}>
+          <Settings aria-hidden /> Flat settings
+        </DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/onboarding/flat" />}>
           <Plus aria-hidden /> Create a flat
         </DropdownMenuItem>

@@ -1,4 +1,4 @@
-/** Where to go after logging in. Only pages inside FlatOps are allowed; anything else becomes "/". */
+/** Where to go after logging in. Only pages inside One Roof are allowed; anything else becomes "/". */
 export function safeNextPath(value: string | null | undefined) {
   if (!value?.startsWith("/")) return "/";
   try {

@@ -21,4 +21,4 @@ export const joinInvite = (code: string) =>
 
 export const inviteUrl = (code: string) => `${window.location.origin}/invite/${code}`;
 export const whatsAppShareUrl = (flatName: string, url: string) =>
-  `https://wa.me/?text=${encodeURIComponent(`Join ${flatName} on FlatOps: ${url}`)}`;
+  `https://wa.me/?text=${encodeURIComponent(`Join ${flatName} on One Roof: ${url}`)}`;
