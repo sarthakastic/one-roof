@@ -9,6 +9,7 @@ import { PillOption } from "@/components/chores/pill-option";
 import { useAvailability } from "@/components/availability/queries";
 import { LoadError, LoadingRows } from "@/components/layout/states";
 import { DraftNotice } from "@/components/quick-add/draft-notice";
+import { FormKindSwitch } from "@/components/quick-add/form-kind-switch";
 import { useDraft } from "@/components/quick-add/use-draft";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -103,6 +104,19 @@ export function RequestForm({ flatId, myId }: { flatId: string; myId: string }) 
       <DraftNotice draft={draft} />
       <form onSubmit={submit} noValidate>
         <fieldset disabled={busy} className="space-y-6">
+          <FormKindSwitch
+            flatId={flatId}
+            kind="favor"
+            today={today}
+            values={{
+              title: title.trim(),
+              notes: notes.trim() || null,
+              date: neededBy || null,
+              time: neededTime || null,
+              people: askedId ? [askedId] : [],
+            }}
+            draft={draft}
+          />
           <div className="space-y-2">
             <Label htmlFor="title">What do you need?</Label>
             <Input

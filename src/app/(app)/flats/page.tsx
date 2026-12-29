@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 
+import { useMe } from "@/components/auth/use-me";
 import { LoadError, LoadingRows } from "@/components/layout/states";
 import { PageShell } from "@/components/layout/page-shell";
 import { buttonVariants } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { cn } from "@/lib/utils";
 
 export default function FlatsPage() {
   const { data, error, refetch } = useWorkspaces();
+  const { me } = useMe();
 
   return (
     <PageShell title="Your flats">
@@ -36,9 +38,11 @@ export default function FlatsPage() {
           ) : (
             <p className="text-sm text-muted-foreground">You don&apos;t live in a flat on One Roof right now.</p>
           )}
-          <Link href="/onboarding/flat" className={cn(buttonVariants({ variant: "outline" }))}>
-            Create a flat
-          </Link>
+          {me && !me.is_demo && (
+            <Link href="/onboarding/flat" className={cn(buttonVariants({ variant: "outline" }))}>
+              Create a flat
+            </Link>
+          )}
           <PastFlats />
         </>
       )}

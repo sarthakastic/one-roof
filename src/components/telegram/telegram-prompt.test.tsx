@@ -18,14 +18,14 @@ function show(status: { available: boolean; connected: boolean }) {
   vi.mocked(getTelegram).mockResolvedValue(status);
   return render(
     <QueryClientProvider client={new QueryClient()}>
-      <TelegramPrompt />
+      <TelegramPrompt flatId="flat" />
     </QueryClientProvider>,
   );
 }
 
-it("leads to settings, and stays closed once closed", async () => {
+it("leads to My account, and stays closed once closed", async () => {
   const first = show({ available: true, connected: false });
-  expect(await screen.findByRole("link", { name: /Connect Telegram/ })).toHaveAttribute("href", "/settings");
+  expect(await screen.findByRole("link", { name: /Connect Telegram/ })).toHaveAttribute("href", "/w/flat/account");
   await userEvent.click(screen.getByRole("button", { name: "Hide this" }));
   expect(first.container).toBeEmptyDOMElement();
   first.unmount();

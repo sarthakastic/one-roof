@@ -44,7 +44,7 @@ export default function TermsPage() {
 
       <LegalSection title="Ending it">
         <p>
-          You can delete your account at any time in Account settings. Accounts that break these terms may be closed.
+          You can delete your account at any time in My account. Accounts that break these terms may be closed.
         </p>
       </LegalSection>
     </LegalPage>

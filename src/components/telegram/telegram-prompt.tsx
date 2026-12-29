@@ -11,15 +11,15 @@ import { hideTelegramPrompt, isTelegramPromptHidden } from "@/lib/telegram-promp
 
 import { TELEGRAM_KEY } from "./telegram-updates";
 
-/** Points to the Telegram card in settings, until the reader connects it or closes this. */
-export function TelegramPrompt() {
+/** Points to the Telegram card in My account, until the reader connects it or closes this. */
+export function TelegramPrompt({ flatId }: { flatId: string }) {
   const [hidden, setHidden] = useState(isTelegramPromptHidden);
   const { data } = useQuery({ queryKey: TELEGRAM_KEY, queryFn: getTelegram, enabled: !hidden });
   if (hidden || !data?.available || data.connected) return null;
 
   return (
     <section aria-label="Telegram" className="flex items-center rounded-xl border pr-2">
-      <Link href="/settings" className="flex min-w-0 flex-1 items-center gap-3 rounded-l-xl p-4 hover:bg-muted">
+      <Link href={`/w/${flatId}/account`} className="flex min-w-0 flex-1 items-center gap-3 rounded-l-xl p-4 hover:bg-muted">
         <Send aria-hidden className="size-5 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block font-medium">Connect Telegram</span>

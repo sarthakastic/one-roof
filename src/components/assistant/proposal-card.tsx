@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useRef } from "react";
 
 import { draftKey } from "@/components/quick-add/use-draft";
+import { KindButtons } from "@/components/quick-add/kind-buttons";
 import { Button } from "@/components/ui/button";
 import { workspaceKeys } from "@/components/workspaces/queries";
 import { errorMessage } from "@/lib/api";
@@ -22,6 +23,7 @@ import { createEvent } from "@/lib/calendar";
 import { createChore, getChoreBoard, undoOf, updateTurn, type PersonRef, type Turn, type TurnChange } from "@/lib/chores";
 import { FORM_PATHS } from "@/lib/quick-add";
 import { changeRequest, createRequest } from "@/lib/requests";
+import { switchProposal } from "@/lib/switch-kind";
 
 import { useUpdateCard, type CardRef } from "./use-chat";
 
@@ -99,10 +101,12 @@ export function ProposalCard({ card, at, me, today }: { card: Card; at: CardRef;
   const warnings = proposal.type === "draft" ? proposal.draft.warnings : [];
   const ready = proposal.type !== "draft" || canSaveDraft(proposal);
   const button = "h-11 md:h-9";
+  const kind = proposal.type === "draft" ? proposal.draft.kind : null;
 
   return (
     <section aria-label={`${title}: ${detail}`} aria-busy={busy} className="w-80 max-w-full space-y-3 rounded-xl border p-4">
-      <div className="space-y-1 break-words">
+      {/* A new key plays the fade again, so a switch to another kind is noticed. */}
+      <div key={kind} className="space-y-1 break-words duration-500 animate-in fade-in motion-reduce:animate-none">
         <p className="font-medium">{title}</p>
         <p className="text-sm text-muted-foreground">{detail}</p>
         {warnings.map((warning) => (
@@ -131,6 +135,19 @@ export function ProposalCard({ card, at, me, today }: { card: Card; at: CardRef;
           <Button variant="ghost" disabled={busy} onClick={() => update({ state: "dismissed" })} className={button}>
             No
           </Button>
+          {proposal.type === "draft" && kind && kind !== "away" && (
+            <div className="w-full border-t pt-3">
+              <KindButtons
+                kind={kind}
+                disabled={busy}
+                onSwitch={(to) => {
+                  // An error about the old kind says nothing about the new one.
+                  approve.reset();
+                  update({ proposal: switchProposal(proposal, to, me.user_id, today) });
+                }}
+              />
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex min-h-9 items-center justify-between gap-2 text-sm">

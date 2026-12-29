@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, HandHelping, History, House, ListChecks, Settings, Sparkles, Users } from "lucide-react";
+import { CalendarDays, HandHelping, History, House, ListChecks, Settings, Sparkles, UserRound, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -14,6 +14,8 @@ const ITEMS = [
   { path: "/history", label: "History", icon: History },
   { path: "/settings", label: "Settings", icon: Settings },
 ];
+// Phones have it at the top instead, because a ninth tab doesn't fit in the bar.
+const ACCOUNT = { path: "/account", label: "My account", icon: UserRound };
 
 /** Bottom bar on phones, vertical list in the desktop sidebar. */
 export function FlatNav({ workspaceId, variant }: { workspaceId: string; variant: "bar" | "sidebar" }) {
@@ -31,7 +33,7 @@ export function FlatNav({ workspaceId, variant }: { workspaceId: string; variant
   return (
     <nav aria-label="Flat">
       <ul className={layout.list}>
-        {ITEMS.map(({ path, label, icon: Icon }) => {
+        {(variant === "sidebar" ? [...ITEMS, ACCOUNT] : ITEMS).map(({ path, label, icon: Icon }) => {
           const href = `/w/${workspaceId}${path}`;
           const active = pathname === href || (path !== "" && pathname.startsWith(`${href}/`));
           return (

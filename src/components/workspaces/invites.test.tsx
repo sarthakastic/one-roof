@@ -100,9 +100,7 @@ describe("InvitePanel", () => {
     const url = `${window.location.origin}/invite/abc`;
     expect(await screen.findByLabelText("Invite link")).toHaveValue(url);
     expect(screen.getByText(/until 29 December 2026/)).toBeInTheDocument();
-    const share = screen.getByRole("button", { name: "Share on WhatsApp" });
-    expect(share).toBeDisabled();
-    expect(share).toHaveAccessibleDescription("WhatsApp features will be enabled soon.");
+    expect(screen.queryByText(/WhatsApp/)).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Copy link" }));
     expect(await screen.findByText("Link copied")).toBeInTheDocument();
     expect(await navigator.clipboard.readText()).toBe(url);
@@ -119,6 +117,5 @@ describe("InvitePanel", () => {
     show(<InvitePanel workspaceId="flat" flatName="Tom & Co" showWhatsApp />);
     const share = new URL((await screen.findByRole("link", { name: "Share on WhatsApp" })).getAttribute("href")!);
     expect(share.searchParams.get("text")).toBe(`Join Tom & Co on One Roof: ${window.location.origin}/invite/abc`);
-    expect(screen.queryByText(/enabled soon/)).not.toBeInTheDocument();
   });
 });

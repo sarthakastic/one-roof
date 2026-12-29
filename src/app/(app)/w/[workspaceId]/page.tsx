@@ -37,7 +37,7 @@ export default function FlatHomePage() {
           )}
         </div>
         {/* Only admins can invite. The link is on the Flatmates screen. */}
-        {flat?.role === "admin" && (
+        {flat?.role === "admin" && !me?.is_demo && (
           <Link
             href={`/w/${workspaceId}/flatmates`}
             className={cn(buttonVariants({ variant: "outline" }), "h-11 shrink-0 md:h-9")}
@@ -49,7 +49,7 @@ export default function FlatHomePage() {
 
       {me ? (
         <>
-          <TelegramPrompt />
+          <TelegramPrompt flatId={workspaceId} />
           <WhoIsAround flatId={workspaceId} myId={me.id} />
           <QuickAdd flatId={workspaceId} />
           <RequestsForMe flatId={workspaceId} myId={me.id} />

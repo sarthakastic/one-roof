@@ -57,6 +57,8 @@ export type Me = {
   name: string | null;
   avatar_url: string | null;
   needs_profile: boolean;
+  /** Trying a sample flat without logging in. */
+  is_demo: boolean;
   whatsapp: { verified_at: string | null; opted_in: boolean };
 };
 

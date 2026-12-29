@@ -1,11 +1,11 @@
 "use client";
 
-import { MessageCircle } from "lucide-react";
 import { useState } from "react";
 
 import { AuthShell } from "@/components/auth/auth-shell";
 import { GoogleButton } from "@/components/auth/google-button";
 import { WhatsAppLogin } from "@/components/auth/whatsapp-login";
+import { DemoButton } from "@/components/demo/demo-button";
 import { googleErrorMessage, logInWithGoogle } from "@/lib/google-auth";
 import { currentNextPath } from "@/lib/next-path";
 
@@ -34,6 +34,7 @@ export function LoginForm({ error, showWhatsApp }: Props) {
           <GoogleButton className="w-full" start={() => logInWithGoogle(currentNextPath())}>
             Continue with Google
           </GoogleButton>
+          <DemoButton className="mt-3 w-full" />
           {showWhatsApp && (
             <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
               <span className="h-px flex-1 bg-border" />
@@ -43,14 +44,7 @@ export function LoginForm({ error, showWhatsApp }: Props) {
           )}
         </>
       )}
-      {showWhatsApp ? (
-        <WhatsAppLogin onStepChange={(step) => setEnteringCode(step === "code")} />
-      ) : (
-        <p className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-center text-sm text-muted-foreground">
-          <MessageCircle aria-hidden className="size-4 shrink-0" />
-          WhatsApp login and WhatsApp bot coming soon
-        </p>
-      )}
+      {showWhatsApp && <WhatsAppLogin onStepChange={(step) => setEnteringCode(step === "code")} />}
     </AuthShell>
   );
 }

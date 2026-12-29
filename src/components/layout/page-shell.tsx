@@ -4,7 +4,7 @@ import { Logo } from "@/components/art/logo";
 
 type Props = { title: string; description?: React.ReactNode; children: React.ReactNode };
 
-/** For pages outside a flat: account settings, all flats and past flats. */
+/** For pages outside a flat: my account, all flats and past flats. */
 export function PageShell({ title, description, children }: Props) {
   return (
     <main className="mx-auto max-w-lg space-y-6 px-4 py-8">

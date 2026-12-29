@@ -25,13 +25,15 @@ type Props = {
   submitLabel: string;
   busy: boolean;
   onSubmit: (data: ChoreInput) => void;
+  /** Shown above the fields, with what they say right now. */
+  top?: (data: ChoreInput) => React.ReactNode;
 };
 
 type Errors = Partial<Record<"title" | "interval" | "weekdays" | "start_date", string>>;
 
 const UNITS = { daily: "days", weekly: "weeks", monthly: "months" };
 
-export function ChoreForm({ initial, flatmates, today, submitLabel, busy, onSubmit }: Props) {
+export function ChoreForm({ initial, flatmates, today, submitLabel, busy, onSubmit, top }: Props) {
   const [title, setTitle] = useState(initial?.title ?? "");
   const [notes, setNotes] = useState(initial?.notes ?? "");
   const [once, setOnce] = useState(initial?.repeat === "once");
@@ -95,6 +97,7 @@ export function ChoreForm({ initial, flatmates, today, submitLabel, busy, onSubm
   return (
     <form onSubmit={submit} noValidate>
       <fieldset disabled={busy} className="space-y-6">
+        {top?.(data)}
         <div className="space-y-2">
           <Label htmlFor="title">What needs doing?</Label>
           <Input

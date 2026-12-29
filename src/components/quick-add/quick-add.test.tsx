@@ -19,8 +19,10 @@ import * as flats from "@/lib/workspaces";
 import { QuickAdd } from "./quick-add";
 
 const push = vi.fn();
+const replace = vi.fn();
+vi.mock("@/components/auth/use-me", () => ({ useMe: () => ({ me: { id: "asha" } }) }));
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push, replace: vi.fn() }),
+  useRouter: () => ({ push, replace }),
   useParams: () => ({ workspaceId: "flat" }),
   useSearchParams: () => new URLSearchParams(),
 }));
@@ -129,6 +131,30 @@ it("fills in days away", async () => {
   expect(await screen.findByLabelText("First day away")).toHaveValue("2027-01-03");
   expect(screen.getByLabelText("Last day away")).toHaveValue("2027-01-07");
   expect(screen.getByLabelText(/^Note/)).toHaveValue("Going home");
+});
+
+it("carries what's in a form to another one, with changes made by hand", async () => {
+  await add({ title: "Tap", date: "2026-12-29", time: "17:00:00", people: ["rahul"] });
+  const favor = show(<RequestForm flatId="flat" myId="asha" />);
+  await userEvent.type(await screen.findByLabelText("What do you need?"), " leaking");
+  await userEvent.click(screen.getByRole("button", { name: "Make it a chore" }));
+  expect(replace).toHaveBeenLastCalledWith("/w/flat/chores/new");
+  favor.unmount();
+
+  const chore = show(<ChoreEditor />);
+  expect(await screen.findByLabelText("What needs doing?")).toHaveValue("Tap leaking");
+  expect(screen.getByRole("radio", { name: "One time" })).toBeChecked();
+  expect(screen.getByLabelText("Due on")).toHaveValue("2026-12-29");
+  expect(screen.getByRole("checkbox", { name: "Rahul" })).toBeChecked();
+  expect(screen.getByLabelText(/^Notes/)).toHaveValue("At 5:00 pm");
+  await userEvent.click(screen.getByRole("button", { name: "Make it an event" }));
+  expect(replace).toHaveBeenLastCalledWith("/w/flat/calendar/new");
+  chore.unmount();
+
+  show(<NewEvent flatId="flat" />);
+  expect(screen.getByLabelText("What's happening?")).toHaveValue("Tap leaking");
+  expect(screen.getByLabelText(/^Time/)).toHaveValue("17:00");
+  expect(screen.getByLabelText(/^Notes/)).toHaveValue("");
 });
 
 it("leaves a draft for another form alone", async () => {

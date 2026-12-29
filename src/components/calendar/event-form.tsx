@@ -15,14 +15,18 @@ type Props = {
   submitLabel: string;
   busy: boolean;
   onSubmit: (data: EventInput) => void;
+  /** Shown above the fields, with what they say right now. */
+  top?: (data: EventInput) => React.ReactNode;
 };
 
-export function EventForm({ initial, initialDate = "", today, submitLabel, busy, onSubmit }: Props) {
+export function EventForm({ initial, initialDate = "", today, submitLabel, busy, onSubmit, top }: Props) {
   const [title, setTitle] = useState(initial?.title ?? "");
   const [date, setDate] = useState(initial?.date ?? initialDate);
   const [time, setTime] = useState(initial?.time?.slice(0, 5) ?? "");
   const [notes, setNotes] = useState(initial?.notes ?? "");
   const [errors, setErrors] = useState<{ title?: string; date?: string }>({});
+
+  const data: EventInput = { title: title.trim(), date, time: time || null, notes: notes.trim() || null };
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -34,7 +38,7 @@ export function EventForm({ initial, initialDate = "", today, submitLabel, busy,
     setErrors(found);
     const firstInvalid = Object.keys(found)[0];
     if (firstInvalid) document.getElementById(firstInvalid)?.focus();
-    else onSubmit({ title: title.trim(), date, time: time || null, notes: notes.trim() || null });
+    else onSubmit(data);
   }
 
   const field = (id: keyof typeof errors) => ({
@@ -53,6 +57,7 @@ export function EventForm({ initial, initialDate = "", today, submitLabel, busy,
   return (
     <form onSubmit={submit} noValidate>
       <fieldset disabled={busy} className="space-y-6">
+        {top?.(data)}
         <div className="space-y-2">
           <Label htmlFor="title">What&apos;s happening?</Label>
           <Input

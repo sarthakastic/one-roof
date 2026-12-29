@@ -44,4 +44,4 @@ Then add the site's address to the API's `CORS_ORIGINS`, to Supabase's redirect 
 ## Notes
 - Tailwind is pinned to 4.3.3 from when this ran on Node 20.18. On Node 22 the pin can be lifted.
 - The landing page's screenshots show a made-up flat. Retake them when the screens change.
-- `NEXT_PUBLIC_WHATSAPP_LOGIN=true` shows WhatsApp login next to Google. Until then the login page says it's coming soon.
+- `NEXT_PUBLIC_WHATSAPP_LOGIN=true` shows WhatsApp login next to Google.

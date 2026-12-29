@@ -36,7 +36,7 @@ export type TurnProposal = {
   assignee: PersonRef | null;
 };
 export type FavorProposal = { type: "favor"; request: FavorRequest; action: Exclude<RequestAction, "reopen"> };
-export type DraftProposal = { type: "draft"; draft: Draft; people: PersonRef[] };
+export type DraftProposal = { type: "draft"; draft: Draft; people: PersonRef[]; /** What was first prepared, once switched to another kind. */ original?: DraftProposal | null };
 export type Proposal = TurnProposal | FavorProposal | DraftProposal;
 
 /** "form" means it was opened in its form instead. */

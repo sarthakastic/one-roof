@@ -4,6 +4,7 @@ import { Check, ChevronsUpDown, House, LogOut, Plus, Settings, UserRound } from 
 import Link from "next/link";
 
 import { Logo } from "@/components/art/logo";
+import { useMe } from "@/components/auth/use-me";
 import { useSignOut } from "@/components/auth/use-sign-out";
 import {
   DropdownMenu,
@@ -18,6 +19,7 @@ import { useWorkspaces } from "@/components/workspaces/queries";
 
 export function FlatSwitcher({ current }: { current: { id: string; name: string } }) {
   const { data } = useWorkspaces();
+  const { me } = useMe();
   const signOut = useSignOut();
 
   return (
@@ -47,18 +49,20 @@ export function FlatSwitcher({ current }: { current: { id: string; name: string 
         <DropdownMenuItem render={<Link href={`/w/${current.id}/settings`} />}>
           <Settings aria-hidden /> Flat settings
         </DropdownMenuItem>
-        <DropdownMenuItem render={<Link href="/onboarding/flat" />}>
-          <Plus aria-hidden /> Create a flat
-        </DropdownMenuItem>
+        {!me?.is_demo && (
+          <DropdownMenuItem render={<Link href="/onboarding/flat" />}>
+            <Plus aria-hidden /> Create a flat
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem render={<Link href="/flats" />}>
           <House aria-hidden /> All flats
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem render={<Link href="/settings" />}>
-          <UserRound aria-hidden /> Account settings
+        <DropdownMenuItem render={<Link href={`/w/${current.id}/account`} />}>
+          <UserRound aria-hidden /> My account
         </DropdownMenuItem>
         <DropdownMenuItem onClick={signOut}>
-          <LogOut aria-hidden /> Sign out
+          <LogOut aria-hidden /> {me?.is_demo ? "Leave the demo" : "Sign out"}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

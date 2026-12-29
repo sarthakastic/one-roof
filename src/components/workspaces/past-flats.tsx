@@ -28,7 +28,7 @@ export function PastFlats() {
       {
         onSuccess: () =>
           toast(`${flat.name} removed from your dashboard`, {
-            description: "You can bring it back from Account settings.",
+            description: "You can bring it back from My account.",
             action: { label: "Undo", onClick: () => setHidden.mutate({ id: flat.id, hidden: false }) },
           }),
       },

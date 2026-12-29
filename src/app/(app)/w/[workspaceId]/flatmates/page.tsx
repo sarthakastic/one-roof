@@ -21,7 +21,7 @@ export default function FlatmatesPage() {
       {me && flat ? (
         <>
           <MyAvailability flatId={workspaceId} myId={me.id} />
-          {flat.role === "admin" && (
+          {flat.role === "admin" && !me.is_demo && (
             <InvitePanel workspaceId={workspaceId} flatName={flat.name} showWhatsApp={WHATSAPP_LOGIN} />
           )}
           <MemberList workspaceId={workspaceId} myId={me.id} isAdmin={flat.role === "admin"} />

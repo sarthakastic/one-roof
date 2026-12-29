@@ -5,6 +5,8 @@ import { useParams } from "next/navigation";
 import { useEffect } from "react";
 
 import { useMe } from "@/components/auth/use-me";
+import { DemoBar } from "@/components/demo/demo-bar";
+import { AccountLink } from "@/components/layout/account-link";
 import { FlatNav } from "@/components/layout/flat-nav";
 import { FlatSwitcher } from "@/components/layout/flat-switcher";
 import { PageShell } from "@/components/layout/page-shell";
@@ -62,6 +64,7 @@ export default function FlatLayout({ children }: { children: React.ReactNode }) 
         <FlatSwitcher current={flat} />
       </div>
       <NotificationBell flatId={workspaceId} />
+      <AccountLink flatId={workspaceId} />
     </div>
   );
 
@@ -74,7 +77,10 @@ export default function FlatLayout({ children }: { children: React.ReactNode }) 
       <header className="sticky top-0 z-10 border-b bg-background px-2 py-1 md:hidden">
         {topBar}
       </header>
-      <main className="mx-auto w-full max-w-2xl space-y-6 has-data-wide:max-w-6xl px-4 pt-6 pb-24 md:px-8 md:py-10">{children}</main>
+      <main className="mx-auto w-full max-w-2xl space-y-6 has-data-wide:max-w-6xl px-4 pt-6 pb-24 md:px-8 md:py-10">
+        <DemoBar />
+        {children}
+      </main>
       <div className="fixed inset-x-0 bottom-0 z-10 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden">
         <FlatNav workspaceId={workspaceId} variant="bar" />
       </div>

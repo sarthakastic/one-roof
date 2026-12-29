@@ -77,7 +77,7 @@ export function InvitePanel({ workspaceId, flatName, showWhatsApp }: Props) {
             <Button onClick={() => copy(inviteUrl(invite.code))}>
               <Copy aria-hidden /> Copy link
             </Button>
-            {showWhatsApp ? (
+            {showWhatsApp && (
               <a
                 href={whatsAppShareUrl(flatName, inviteUrl(invite.code))}
                 target="_blank"
@@ -86,20 +86,11 @@ export function InvitePanel({ workspaceId, flatName, showWhatsApp }: Props) {
               >
                 <MessageCircle aria-hidden /> Share on WhatsApp
               </a>
-            ) : (
-              <Button variant="outline" disabled aria-describedby="whatsapp-soon">
-                <MessageCircle aria-hidden /> Share on WhatsApp
-              </Button>
             )}
             <Button variant="ghost" disabled={cancel.isPending} onClick={() => setConfirming(true)}>
               Cancel link
             </Button>
           </div>
-          {!showWhatsApp && (
-            <p id="whatsapp-soon" className="text-xs text-muted-foreground">
-              WhatsApp features will be enabled soon.
-            </p>
-          )}
         </>
       ) : (
         <Button disabled={create.isPending} onClick={() => create.mutate()}>

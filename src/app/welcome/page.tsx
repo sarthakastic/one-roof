@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import { DemoButton } from "@/components/demo/demo-button";
 import { House } from "@/components/art/house";
 import { Logo } from "@/components/art/logo";
 import { LegalLinks } from "@/components/legal/legal-links";
@@ -216,8 +217,11 @@ function Feature({ icon: Icon, title, text, flipped, ...shots }: (typeof FEATURE
 
 function GetStarted() {
   return (
-    <Link href="/login" className={buttonVariants({ size: "lg", className: "h-11 px-6 text-base" })}>
-      Get started
-    </Link>
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Link href="/login" className={buttonVariants({ size: "lg", className: "h-11 px-6 text-base" })}>
+        Get started
+      </Link>
+      <DemoButton className="h-11 px-5 text-base" />
+    </div>
   );
 }

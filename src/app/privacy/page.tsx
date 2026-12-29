@@ -35,6 +35,10 @@ export default function PrivacyPage() {
             in it, and changes waiting for your approval.
           </li>
           <li>
+            <strong>The demo:</strong> what you do in the sample flat, kept without your name or email. Only you can
+            open it.
+          </li>
+          <li>
             <strong>On your device:</strong> cookies that keep you logged in, and small settings such as the last flat
             you opened.
           </li>
@@ -65,7 +69,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Telegram">
         <p>
-          This is off unless you connect it in Account settings. Your updates then pass through Telegram, including
+          This is off unless you connect it in My account. Your updates then pass through Telegram, including
           flatmates&apos; names and the titles of chores, favors and events. Send /stop to the bot, or disconnect in
           settings, to end it. Messages already sent stay in your Telegram chat until you delete them there.
         </p>
@@ -87,7 +91,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Deleting your account">
         <p>
-          You can do this yourself in Account settings. Your login, email, phone number, Telegram connection and profile name are erased, and
+          You can do this yourself in My account. Your login, email, phone number, Telegram connection and profile name are erased, and
           you leave all your flats.
         </p>
         <p>

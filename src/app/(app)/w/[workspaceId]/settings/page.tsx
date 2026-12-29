@@ -44,7 +44,7 @@ export default function FlatSettingsPage() {
       ) : (
         <FlatDetails flat={flat} />
       )}
-      <LeaveFlat workspaceId={workspaceId} myId={me.id} />
+      {!me.is_demo && <LeaveFlat workspaceId={workspaceId} myId={me.id} />}
     </>
   );
 }

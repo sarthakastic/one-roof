@@ -154,6 +154,33 @@ it("adds a favor, a chore and an event", async () => {
   expect(calendar.createEvent).toHaveBeenCalledWith("flat", { title: "Plumber", notes: null, date: "2026-12-29", time: null });
 });
 
+it("switches a card to another kind, keeping what it knows", async () => {
+  vi.mocked(chores.createChore).mockResolvedValue({} as chores.Chore);
+  show();
+  await say(draft({ title: "Fix the tap", date: "2026-12-29", time: "16:00:00" }, [rahul]));
+  await tap("Make it an event");
+  expect(screen.getByText("New event · Tomorrow · 4:00 pm")).toBeInTheDocument();
+  // The person is still known, though events have none.
+  await tap("Make it a chore");
+  expect(screen.getByText("New chore · Rahul · Tomorrow")).toBeInTheDocument();
+  await tap("Make it a favor");
+  expect(screen.getByText("Ask for a favor · Rahul · Tomorrow · 4:00 pm")).toBeInTheDocument();
+  await tap("Make it a chore");
+  await tap("Approve");
+  await screen.findByText("Saved");
+  expect(requests.createRequest).not.toHaveBeenCalled();
+  expect(chores.createChore).toHaveBeenCalledWith("flat", {
+    title: "Fix the tap", notes: "At 4:00 pm", repeat: "once", interval: 1, weekdays: [], people: ["rahul"], start_date: "2026-12-29",
+  });
+  expect(screen.queryByRole("button", { name: "Make it a favor" })).not.toBeInTheDocument();
+});
+
+it("doesn't offer that for changes to existing things or days away", async () => {
+  show();
+  await say(move(), draft({ kind: "away", date: today }));
+  expect(screen.queryByRole("group", { name: /^Not/ })).not.toBeInTheDocument();
+});
+
 it("opens the form when something needs a look first", async () => {
   show();
   await say(draft({ kind: "event", title: "Plumber" }), draft({ kind: "away", title: "Goa", date: today, end_date: today }));

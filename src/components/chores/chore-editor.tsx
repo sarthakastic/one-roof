@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { LoadError, LoadingRows } from "@/components/layout/states";
 import { DraftNotice } from "@/components/quick-add/draft-notice";
+import { FormKindSwitch } from "@/components/quick-add/form-kind-switch";
 import { useDraft } from "@/components/quick-add/use-draft";
 import { useMembers } from "@/components/workspaces/queries";
 import type { ChoreInput } from "@/lib/chores";
@@ -68,6 +69,19 @@ export function ChoreEditor() {
         submitLabel={choreId ? "Save changes" : "Add chore"}
         busy={save.isPending || save.isSuccess}
         onSubmit={submit}
+        top={
+          choreId
+            ? undefined
+            : ({ start_date, ...values }) => (
+                <FormKindSwitch
+                  flatId={workspaceId}
+                  kind="chore"
+                  today={today}
+                  values={{ ...values, date: start_date || null }}
+                  draft={draft}
+                />
+              )
+        }
       />
     </>
   );

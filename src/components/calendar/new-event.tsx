@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { useAvailability } from "@/components/availability/queries";
 import { DraftNotice } from "@/components/quick-add/draft-notice";
+import { FormKindSwitch } from "@/components/quick-add/form-kind-switch";
 import { useDraft } from "@/components/quick-add/use-draft";
 import { isDate } from "@/lib/calendar";
 
@@ -37,6 +38,15 @@ export function NewEvent({ flatId }: { flatId: string }) {
         today={availability?.today ?? null}
         submitLabel="Add event"
         busy={save.isPending || save.isSuccess}
+        top={(values) => (
+          <FormKindSwitch
+            flatId={flatId}
+            kind="event"
+            today={availability?.today ?? null}
+            values={{ ...values, date: values.date || null }}
+            draft={draft}
+          />
+        )}
         onSubmit={(data) =>
           save.mutate(data, {
             onSuccess: (event) => {
