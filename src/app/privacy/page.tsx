@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy · One Roof" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy" updated="28 December 2026">
+    <LegalPage title="Privacy" updated="29 December 2026">
       <LegalSection title="In short">
         <p>
           One Roof keeps what your flat needs to run together. There are no ads or tracking, and your details are
@@ -29,6 +29,10 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>History:</strong> who did what in the flat, and when.
+          </li>
+          <li>
+            <strong>Telegram, if you connect it:</strong> the number of your chat with our bot, so we can send you
+            updates.
           </li>
           <li>
             <strong>On your device:</strong> cookies that keep you logged in, and small settings such as the last flat
@@ -58,9 +62,18 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
+      <LegalSection title="Telegram updates">
+        <p>
+          This is off unless you connect it in Account settings. Your updates then pass through Telegram, including
+          flatmates&apos; names and the titles of chores, favors and events. Send /stop to the bot, or disconnect in
+          settings, to end it. Messages already sent stay in your Telegram chat until you delete them there.
+        </p>
+      </LegalSection>
+
       <LegalSection title="Companies that help run One Roof">
         <p>
-          Supabase handles login. Google handles Google login and the AI features.
+          Supabase handles login. Google handles Google login and the AI features. Telegram delivers updates to people
+          who connect it.
           {WHATSAPP_LOGIN && " Meta delivers login codes on WhatsApp."} Hosting companies run the website and store its
           data. Some of them may handle data outside India.
         </p>
@@ -68,7 +81,7 @@ export default function PrivacyPage() {
 
       <LegalSection title="Deleting your account">
         <p>
-          You can do this yourself in Account settings. Your login, email, phone number and profile name are erased, and
+          You can do this yourself in Account settings. Your login, email, phone number, Telegram connection and profile name are erased, and
           you leave all your flats.
         </p>
         <p>

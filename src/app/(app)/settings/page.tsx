@@ -2,6 +2,7 @@
 
 import { DeleteAccount } from "@/components/auth/delete-account";
 import { GoogleAccount } from "@/components/auth/google-account";
+import { TelegramUpdates } from "@/components/auth/telegram-updates";
 import { useMe } from "@/components/auth/use-me";
 import { WhatsAppNumber } from "@/components/auth/whatsapp-number";
 import { LegalLinks } from "@/components/legal/legal-links";
@@ -19,6 +20,7 @@ export default function SettingsPage() {
     <PageShell title="Account settings">
       <GoogleAccount me={me} />
       {WHATSAPP_LOGIN && <WhatsAppNumber me={me} setMe={setMe} />}
+      <TelegramUpdates />
       <HiddenFlats />
       <DeleteAccount />
       <LegalLinks />
