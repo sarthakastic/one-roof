@@ -40,11 +40,11 @@ export function TelegramUpdates() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Telegram updates</CardTitle>
+        <CardTitle>Telegram</CardTitle>
         <CardDescription>
           {data.connected
-            ? "You get your chores, favors and flat news on Telegram."
-            : "Get your chores, favors and flat news on Telegram, even when One Roof is closed."}
+            ? "You get your flat news on Telegram. You can also tell the bot things, like “bartan ho gaye”, by text or voice."
+            : "Get your flat news on Telegram, and update chores and favors there by button, text or voice note."}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">

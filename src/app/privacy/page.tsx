@@ -31,8 +31,8 @@ export default function PrivacyPage() {
             <strong>History:</strong> who did what in the flat, and when.
           </li>
           <li>
-            <strong>Telegram, if you connect it:</strong> the number of your chat with our bot, so we can send you
-            updates.
+            <strong>Telegram, if you connect it:</strong> the number of your chat with our bot, the last few messages
+            in it, and changes waiting for your approval.
           </li>
           <li>
             <strong>On your device:</strong> cookies that keep you logged in, and small settings such as the last flat
@@ -51,22 +51,28 @@ export default function PrivacyPage() {
 
       <LegalSection title="AI features">
         <p>
-          Quick add, Ask AI and voice use Google&apos;s Gemini. They only run when you use them. Google then
+          Quick add, Ask AI, voice and messages to the Telegram bot use Google&apos;s Gemini. They only run when you use them. Google then
           receives what you type or say, your flatmates&apos; names, and the titles and dates of chores, favors, events
           and trips. It doesn&apos;t receive notes, email addresses, phone numbers or the flat&apos;s address unless
           you type or say them.
         </p>
         <p>
           Google may use what it receives to improve its products, and people may review it, so don&apos;t share
-          anything sensitive. One Roof doesn&apos;t keep your recordings or your chats with AI.
+          anything sensitive. One Roof doesn&apos;t keep your recordings or your chats with AI, except for a short while on Telegram (see
+          below).
         </p>
       </LegalSection>
 
-      <LegalSection title="Telegram updates">
+      <LegalSection title="Telegram">
         <p>
           This is off unless you connect it in Account settings. Your updates then pass through Telegram, including
           flatmates&apos; names and the titles of chores, favors and events. Send /stop to the bot, or disconnect in
           settings, to end it. Messages already sent stay in your Telegram chat until you delete them there.
+        </p>
+        <p>
+          What you write or say to the bot goes to Google&apos;s Gemini, as described above. The bot uses your last few
+          messages for 15 minutes to understand follow-ups, then they&apos;re cleared the next time anyone writes to it.
+          Voice notes aren&apos;t kept by One Roof.
         </p>
       </LegalSection>
 
