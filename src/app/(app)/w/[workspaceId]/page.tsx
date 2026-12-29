@@ -10,6 +10,7 @@ import { Dashboard } from "@/components/dashboard/dashboard";
 import { LoadingRows } from "@/components/layout/states";
 import { QuickAdd } from "@/components/quick-add/quick-add";
 import { RequestsForMe } from "@/components/requests/requests-for-me";
+import { TelegramPrompt } from "@/components/telegram/telegram-prompt";
 import { buttonVariants } from "@/components/ui/button";
 import { HistoryList } from "@/components/workspaces/history-list";
 import { PastFlats } from "@/components/workspaces/past-flats";
@@ -48,6 +49,7 @@ export default function FlatHomePage() {
 
       {me ? (
         <>
+          <TelegramPrompt />
           <WhoIsAround flatId={workspaceId} myId={me.id} />
           <QuickAdd flatId={workspaceId} />
           <RequestsForMe flatId={workspaceId} myId={me.id} />

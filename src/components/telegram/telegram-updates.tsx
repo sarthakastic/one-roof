@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { errorMessage } from "@/lib/api";
 import { createTelegramLink, disconnectTelegram, getTelegram } from "@/lib/telegram";
 
-const KEY = ["telegram"];
+export const TELEGRAM_KEY = ["telegram"];
 
 /** Sends the same news as the bell to the reader's Telegram. Hidden when the server has no bot. */
 export function TelegramUpdates() {
@@ -19,7 +19,7 @@ export function TelegramUpdates() {
     onError: (error) => toast.error(errorMessage(error)),
   });
   const { data } = useQuery({
-    queryKey: KEY,
+    queryKey: TELEGRAM_KEY,
     queryFn: getTelegram,
     // They press Start in another app, so look until it's done.
     refetchInterval: ({ state }) => (link.data && !state.data?.connected ? 3000 : false),
@@ -29,7 +29,7 @@ export function TelegramUpdates() {
     mutationFn: disconnectTelegram,
     onSuccess: () => {
       link.reset();
-      queryClient.setQueryData(KEY, { available: true, connected: false });
+      queryClient.setQueryData(TELEGRAM_KEY, { available: true, connected: false });
       toast.success("Telegram disconnected");
     },
     onError: (error) => toast.error(errorMessage(error)),
