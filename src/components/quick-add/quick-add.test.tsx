@@ -170,7 +170,9 @@ it("hands commands and questions to the assistant", async () => {
   await userEvent.type(box(), "bartan ho gaye{Enter}");
   await waitFor(() => expect(push).toHaveBeenCalledWith("/w/flat/assistant"));
   unmount();
-  expect(assistant.askAssistant).toHaveBeenCalledWith("flat", [{ role: "user", text: "bartan ho gaye" }]);
+  expect(assistant.askAssistant).toHaveBeenCalledWith(
+    "flat", [{ role: "user", text: "bartan ho gaye" }], expect.any(Function), expect.any(AbortSignal),
+  );
   show(<AssistantScreen flatId="flat" me={{ user_id: "asha", name: "Asha" }} />);
   expect(screen.getByText("bartan ho gaye")).toBeInTheDocument();
   expect(await screen.findByText("Sure.")).toBeInTheDocument();

@@ -1,4 +1,4 @@
-import { apiFetch } from "@/lib/api";
+import { apiFetch, apiStream } from "@/lib/api";
 import {
   describeRepeat,
   dueLabel,
@@ -51,15 +51,42 @@ export type ChatMessage =
 /** Enough for follow-ups like "and tomorrow?". */
 const REMEMBERED = 8;
 
-/** Sends the end of the chat, which has to finish with a question. The server keeps no copy. */
-export function askAssistant(flatId: string, chat: ChatMessage[]) {
+/** What it's doing: the screens it's looking at, or preparing a card. Empty while it's thinking. */
+export type Step = Source | "card";
+/** A new step means that any text before it was only leading up to it. */
+export type AssistantEvent = { type: "step"; steps: Step[] } | { type: "text"; text: string };
+
+const LOOKING_AT: Record<Source, string> = {
+  calendar: "the calendar",
+  chores: "chores",
+  requests: "favors",
+  flatmates: "flatmates",
+};
+
+export function describeSteps(steps: Step[]) {
+  const places = steps.filter((step) => step !== "card").map((step) => LOOKING_AT[step]);
+  if (places.length) return `Checking ${new Intl.ListFormat("en").format(places)}…`;
+  return steps.length ? "Preparing a card…" : "AI is working on it…";
+}
+
+/**
+ * Sends the end of the chat, which has to finish with a question. The server keeps no copy.
+ * `onEvent` hears what happens until the whole answer is there.
+ */
+export function askAssistant(
+  flatId: string,
+  chat: ChatMessage[],
+  onEvent: (event: AssistantEvent) => void | Promise<void>,
+  signal: AbortSignal,
+) {
   const messages = chat
     .slice(-REMEMBERED - 1)
     .map((message) => ({ role: message.role, text: inWords(message).slice(0, 2000) }));
-  return apiFetch<AssistantAnswer>(`/workspaces/${flatId}/assistant`, {
-    method: "POST",
-    body: JSON.stringify({ messages }),
-  });
+  return apiStream<AssistantEvent, AssistantAnswer>(
+    `/workspaces/${flatId}/assistant/stream`,
+    { method: "POST", body: JSON.stringify({ messages }), signal },
+    onEvent,
+  );
 }
 
 const OUTCOMES: Record<CardState, string> = {

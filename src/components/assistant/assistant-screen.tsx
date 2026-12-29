@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, Sparkles } from "lucide-react";
+import { ArrowUp, Sparkles, Square } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
@@ -8,7 +8,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { VoiceButton } from "@/components/voice/voice-button";
 import { errorMessage } from "@/lib/api";
-import { SOURCES, type ChatMessage } from "@/lib/assistant";
+import { describeSteps, SOURCES, type ChatMessage } from "@/lib/assistant";
 import type { PersonRef } from "@/lib/chores";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +24,7 @@ const SUGGESTIONS = [
 
 /** Answers questions about the flat, and prepares changes that are saved once they're approved. */
 export function AssistantScreen({ flatId, me }: { flatId: string; me: PersonRef }) {
-  const { id, messages, isPending, error, ask, retry, clear } = useChat(flatId);
+  const { id, messages, isPending, live, error, stopped, ask, stop, retry, clear } = useChat(flatId);
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const end = useRef<HTMLDivElement>(null);
@@ -34,6 +34,13 @@ export function AssistantScreen({ flatId, me }: { flatId: string; me: PersonRef 
   useEffect(() => {
     if (started) end.current?.scrollIntoView({ block: "end" });
   }, [started, messages.length, isPending, unanswered]);
+
+  useEffect(() => {
+    // Follows the answer as it grows, unless the person has scrolled up to read something.
+    const bottom = end.current;
+    if (live.text && bottom && bottom.getBoundingClientRect().top < window.innerHeight + 100)
+      bottom.scrollIntoView({ block: "end" });
+  }, [live.text]);
 
   function send(question: string) {
     if (!question.trim() || isPending) return;
@@ -76,14 +83,20 @@ export function AssistantScreen({ flatId, me }: { flatId: string; me: PersonRef 
               ))}
           </Message>
         ))}
-        {isPending && (
-          <p className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Sparkles aria-hidden className="size-4 motion-safe:animate-pulse" /> AI is working on it…
-          </p>
-        )}
+        {isPending &&
+          (live.text.trim() ? (
+            // Screen readers get the whole answer once it's finished, not every word.
+            <div aria-hidden className="max-w-[85%]">
+              <Bubble>{live.text.trimStart()}</Bubble>
+            </div>
+          ) : (
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Sparkles aria-hidden className="size-4 motion-safe:animate-pulse" /> {describeSteps(live.steps)}
+            </p>
+          ))}
         {unanswered && (
           <div role="alert" className="space-y-3 rounded-xl border p-4 text-sm">
-            <p>{error ? errorMessage(error) : "This question wasn't answered."}</p>
+            <p>{stopped ? "You stopped this answer." : error ? errorMessage(error) : "This question wasn't answered."}</p>
             <Button variant="outline" onClick={retry} className="h-11 md:h-9">
               Try again
             </Button>
@@ -125,9 +138,25 @@ export function AssistantScreen({ flatId, me }: { flatId: string; me: PersonRef 
             className="h-11 min-w-0 flex-1"
           />
           <VoiceButton flatId={flatId} disabled={isPending} onText={(words) => (isPending ? setText(words) : send(words))} />
-          <Button type="submit" aria-label="Send" disabled={isPending || !text.trim()} className="size-11">
-            <ArrowUp aria-hidden />
-          </Button>
+          {isPending ? (
+            <Button
+              key="stop"
+              type="button"
+              aria-label="Stop"
+              onClick={() => {
+                stop();
+                // This button goes away.
+                input.current?.focus();
+              }}
+              className="size-11"
+            >
+              <Square aria-hidden className="fill-current" />
+            </Button>
+          ) : (
+            <Button key="send" type="submit" aria-label="Send" disabled={!text.trim()} className="size-11">
+              <ArrowUp aria-hidden />
+            </Button>
+          )}
         </div>
         <p id="assistant-help" className="text-xs text-muted-foreground">
           English or Hinglish. Google&apos;s AI gets what you type or say, and the names, chores, favors, events and dates
@@ -136,6 +165,10 @@ export function AssistantScreen({ flatId, me }: { flatId: string; me: PersonRef 
       </form>
     </div>
   );
+}
+
+function Bubble({ children }: { children: React.ReactNode }) {
+  return <p className="w-fit rounded-2xl rounded-bl-sm bg-muted px-4 py-2 break-words whitespace-pre-line">{children}</p>;
 }
 
 function Message({ message, flatId, children }: { message: ChatMessage; flatId: string; children: React.ReactNode }) {
@@ -150,10 +183,10 @@ function Message({ message, flatId, children }: { message: ChatMessage; flatId: 
   return (
     <div className="max-w-[85%] space-y-2">
       {message.text && (
-        <p className="w-fit rounded-2xl rounded-bl-sm bg-muted px-4 py-2 break-words whitespace-pre-line">
+        <Bubble>
           <span className="sr-only">AI: </span>
           {message.text}
-        </p>
+        </Bubble>
       )}
       {children}
       {message.sources.length > 0 && (

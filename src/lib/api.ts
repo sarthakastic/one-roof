@@ -18,7 +18,7 @@ export function errorMessage(error: unknown) {
   return error instanceof Error ? error.message : "Something went wrong";
 }
 
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function request(path: string, init: RequestInit): Promise<Response> {
   const supabase = createClient();
   const {
     data: { session },
@@ -46,8 +46,48 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
           : `Request failed (${response.status})`;
     throw new ApiError(response.status, message);
   }
+  return response;
+}
+
+export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await request(path, init);
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
+}
+
+const CUT_OFF = "The connection dropped before the answer was finished.";
+
+/**
+ * Reads server-sent events: tells `onEvent` what happens along the way and returns the final result.
+ * EventSource can't do this, because it can't send a body or a login.
+ */
+export async function apiStream<Event extends { type: string }, Result>(
+  path: string,
+  init: RequestInit,
+  onEvent: (event: Event) => void | Promise<void>,
+): Promise<Result> {
+  const { body } = await request(path, init);
+  if (!body) throw new Error(CUT_OFF);
+  const reader = body.pipeThrough(new TextDecoderStream()).getReader();
+  let waiting = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) throw new Error(CUT_OFF);
+      // An event can arrive in pieces, or several at once.
+      const lines = (waiting + value).split("\n");
+      waiting = lines.pop()!;
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        const event = JSON.parse(line.slice(5));
+        if (event.type === "done") return event.result;
+        if (event.type === "error") throw new Error(event.message);
+        await onEvent(event);
+      }
+    }
+  } finally {
+    reader.cancel().catch(() => {});
+  }
 }
 
 export type Me = {

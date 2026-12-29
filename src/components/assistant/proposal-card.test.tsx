@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
 
 import { draftKey } from "@/components/quick-add/use-draft";
-import { ApiError, apiFetch } from "@/lib/api";
+import { ApiError, apiStream } from "@/lib/api";
 import type { Proposal, TurnProposal } from "@/lib/assistant";
 import * as calendar from "@/lib/calendar";
 import * as chores from "@/lib/chores";
@@ -53,8 +53,8 @@ beforeEach(() => {
   push.mockReset();
   client = new QueryClient();
   Element.prototype.scrollIntoView = vi.fn();
-  for (const f of [apiFetch, chores.getChoreBoard, chores.updateTurn, chores.createChore, requests.createRequest, requests.changeRequest, calendar.createEvent])
-    vi.mocked(f as typeof apiFetch).mockReset();
+  for (const f of [apiStream, chores.getChoreBoard, chores.updateTurn, chores.createChore, requests.createRequest, requests.changeRequest, calendar.createEvent])
+    vi.mocked(f as typeof apiStream).mockReset();
 });
 
 const board = (...turns: chores.Turn[]) => vi.mocked(chores.getChoreBoard).mockResolvedValue({ today, chores: [], turns });
@@ -67,7 +67,7 @@ const show = () =>
 
 /** Says something that the assistant answers with these cards. */
 async function say(...proposals: Proposal[]) {
-  vi.mocked(apiFetch).mockResolvedValueOnce({ text: "", sources: [], proposals, today });
+  vi.mocked(apiStream).mockResolvedValueOnce({ text: "", sources: [], proposals, today });
   await userEvent.type(screen.getByLabelText("Your message"), "do it{Enter}");
   await screen.findAllByRole("button", { name: "No" });
 }
@@ -197,7 +197,7 @@ it("tells the assistant what became of the cards", async () => {
   await tap("No");
   expect(within(screen.getByRole("log")).getByText("Not changed")).toBeInTheDocument();
   await say(move());
-  const { messages } = JSON.parse(vi.mocked(apiFetch).mock.lastCall![1]!.body as string);
+  const { messages } = JSON.parse(vi.mocked(apiStream).mock.lastCall![1]!.body as string);
   expect(messages[1]).toEqual({ role: "assistant", text: "[Card: Wash the dishes. To do → Done · Today. turned down]" });
 });
 
@@ -207,7 +207,7 @@ it("keeps an approval made while the next answer was on its way", async () => {
   show();
   await say(move());
   let finish!: (value: unknown) => void;
-  vi.mocked(apiFetch).mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
+  vi.mocked(apiStream).mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
   await userEvent.type(screen.getByLabelText("Your message"), "who is home?{Enter}");
   await tap("Approve");
   await screen.findByText("Saved");
