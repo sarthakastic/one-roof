@@ -1,10 +1,12 @@
 import {
   CalendarDays,
   CalendarPlus,
+  Check,
   House as HouseIcon,
   ListChecks,
   MessageCircleQuestion,
   Mic,
+  Send,
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
@@ -24,6 +26,7 @@ import choresDesktop from "./shots/chores-desktop.webp";
 import choresMobile from "./shots/chores-mobile.webp";
 import homeDesktop from "./shots/home-desktop.webp";
 import homeMobile from "./shots/home-mobile.webp";
+import { TelegramChat } from "./telegram-chat";
 
 const WINDOWS = Array.from({ length: 6 }, (_, i) => ({ key: String(i), lit: true }));
 
@@ -83,6 +86,13 @@ const AI_FEATURES = [
   },
 ];
 
+// Only what the bot really does.
+const TELEGRAM_FEATURES = [
+  "Hear about favors, chores and events right away",
+  "Accept a favor or finish a chore with one tap",
+  "Send a text or voice note, in English or Hinglish",
+];
+
 /** What visitors see at "/". Logged-in people go to their flat instead. */
 export default function WelcomePage() {
   return (
@@ -102,65 +112,74 @@ export default function WelcomePage() {
           Live together. Stay in sync.
         </h1>
         <p className="mx-auto max-w-md text-balance text-muted-foreground">
-          Share chores, favors and plans with your flatmates, with AI that understands English and Hinglish.
+          Share chores, favors and plans with your flatmates, with AI that understands English and Hinglish, in the app and on
+          Telegram.
         </p>
         <GetStarted />
       </section>
 
-      <ul className="space-y-20 md:space-y-28">
-        {FEATURES.map(({ icon: Icon, title, text, ...shots }, i) => (
-          <li
-            key={title}
-            className={cn(
-              "rise-in grid items-center gap-8 md:gap-12",
-              i % 2 === 0 ? "md:grid-cols-[1fr_2fr]" : "md:grid-cols-[2fr_1fr]",
-            )}
-          >
-            <div className={cn("space-y-3 text-center md:text-left", i % 2 === 1 && "md:order-last")}>
-              <Icon aria-hidden strokeWidth={1.75} className="mx-auto size-7 md:mx-0" />
-              <h2 className="text-2xl font-semibold tracking-tight text-balance">{title}</h2>
-              <p className="mx-auto max-w-sm text-balance text-muted-foreground md:mx-0">{text}</p>
-            </div>
-            <div className="min-w-0">
-              <Screenshot {...shots} />
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="space-y-20 md:space-y-28">
+        <section aria-labelledby="telegram" className="rise-in grid items-center gap-10 md:grid-cols-2 md:gap-12">
+          <div className="space-y-4 text-center md:text-left">
+            <Send aria-hidden strokeWidth={1.75} className="mx-auto size-7 md:mx-0" />
+            <h2 id="telegram" className="text-3xl font-semibold tracking-tight text-balance">
+              Run your flat from Telegram
+            </h2>
+            <p className="mx-auto max-w-md text-balance text-muted-foreground md:mx-0">
+              Get updates and make changes without opening the app. Say “bartan ho gaye”, and AI gets the right chore
+              ready for you to approve.
+            </p>
+            <ul className="mx-auto w-fit space-y-2 text-left text-sm md:mx-0">
+              {TELEGRAM_FEATURES.map((text) => (
+                <li key={text} className="flex gap-2">
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0" /> {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <TelegramChat />
+        </section>
 
-      <section aria-labelledby="ai" className="space-y-10 pt-24 md:space-y-14 md:pt-32">
-        <div className="rise-in space-y-3 text-center">
-          <Sparkles aria-hidden strokeWidth={1.75} className="mx-auto size-7" />
-          <h2 id="ai" className="text-3xl font-semibold tracking-tight text-balance">
-            AI that helps run the flat
-          </h2>
-          <p className="mx-auto max-w-md text-balance text-muted-foreground">
-            Ask or tell it anything about your flat, in English or Hinglish. Nothing is saved until you approve it.
+        {/* The AI is in the middle, where people who only skim still see it. */}
+        <Feature {...FEATURES[0]} />
+
+        <section aria-labelledby="ai" className="space-y-10 md:space-y-14">
+          <div className="rise-in space-y-3 text-center">
+            <Sparkles aria-hidden strokeWidth={1.75} className="mx-auto size-7" />
+            <h2 id="ai" className="text-3xl font-semibold tracking-tight text-balance">
+              AI that helps run the flat
+            </h2>
+            <p className="mx-auto max-w-md text-balance text-muted-foreground">
+              Ask or tell it anything about your flat, in English or Hinglish. Nothing is saved until you approve it.
+            </p>
+          </div>
+          <div className="rise-in mx-auto max-w-3xl">
+            <Screenshot
+              desktop={askDesktop}
+              mobile={askMobile}
+              alt="The Ask AI screen: “Bartan ho gaye” becomes a card that marks the dishes as done once approved."
+            />
+          </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {AI_FEATURES.map(({ icon: Icon, title, example, text }) => (
+              <li key={title} className="rise-in space-y-3 rounded-xl border p-5">
+                <Icon aria-hidden strokeWidth={1.75} className="size-6" />
+                <h3 className="font-semibold tracking-tight">{title}</h3>
+                <p className="w-fit rounded-2xl rounded-bl-sm bg-primary px-3 py-1.5 text-sm text-primary-foreground">
+                  “{example}”
+                </p>
+                <p className="text-sm text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-center text-xs text-balance text-muted-foreground">
+            Uses Google&apos;s Gemini, and only when you ask it to. AI can be wrong, so check before you approve.
           </p>
-        </div>
-        <div className="rise-in mx-auto max-w-3xl">
-          <Screenshot
-            desktop={askDesktop}
-            mobile={askMobile}
-            alt="The Ask AI screen: “Bartan ho gaye” becomes a card that marks the dishes as done once approved."
-          />
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {AI_FEATURES.map(({ icon: Icon, title, example, text }) => (
-            <li key={title} className="rise-in space-y-3 rounded-xl border p-5">
-              <Icon aria-hidden strokeWidth={1.75} className="size-6" />
-              <h3 className="font-semibold tracking-tight">{title}</h3>
-              <p className="w-fit rounded-2xl rounded-bl-sm bg-primary px-3 py-1.5 text-sm text-primary-foreground">
-                “{example}”
-              </p>
-              <p className="text-sm text-muted-foreground">{text}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="text-center text-xs text-balance text-muted-foreground">
-          Uses Google&apos;s Gemini, and only when you ask it to. AI can be wrong, so check before you approve.
-        </p>
-      </section>
+        </section>
+
+        <Feature {...FEATURES[1]} flipped />
+        <Feature {...FEATURES[2]} />
+      </div>
 
       <section className="space-y-5 pt-24 pb-10 text-center md:pt-32">
         <h2 className="text-3xl font-semibold tracking-tight text-balance">Bring your flat under one roof</h2>
@@ -172,6 +191,26 @@ export default function WelcomePage() {
         <LegalLinks />
       </footer>
     </main>
+  );
+}
+
+function Feature({ icon: Icon, title, text, flipped, ...shots }: (typeof FEATURES)[number] & { flipped?: boolean }) {
+  return (
+    <section
+      className={cn(
+        "rise-in grid items-center gap-8 md:gap-12",
+        flipped ? "md:grid-cols-[2fr_1fr]" : "md:grid-cols-[1fr_2fr]",
+      )}
+    >
+      <div className={cn("space-y-3 text-center md:text-left", flipped && "md:order-last")}>
+        <Icon aria-hidden strokeWidth={1.75} className="mx-auto size-7 md:mx-0" />
+        <h2 className="text-2xl font-semibold tracking-tight text-balance">{title}</h2>
+        <p className="mx-auto max-w-sm text-balance text-muted-foreground md:mx-0">{text}</p>
+      </div>
+      <div className="min-w-0">
+        <Screenshot {...shots} />
+      </div>
+    </section>
   );
 }
 
